@@ -138,8 +138,19 @@
       .cta-links { flex-direction: column; align-items: center; }
     }
   </style>
+  <style>
+    /* Accessibility — focus, skip link, reduced motion */
+    :focus-visible { outline: 2px solid #c8ff00; outline-offset: 3px; border-radius: 4px; }
+    .skip-link { position: fixed; top: 12px; left: 12px; z-index: 10001; padding: 12px 20px; border-radius: 100px; background: #c8ff00; color: #0a0a0f; font-weight: 600; transform: translateY(-200%); transition: transform 0.2s ease; }
+    .skip-link:focus { transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="noise-overlay"></div>
 
   <!-- ── Navbar (matches homepage) ── -->
@@ -149,11 +160,13 @@
       <ul class="nav-links" id="navLinks">
         <li><a href="about.html">About</a></li>
         <li><a href="index.html#work">Work</a></li>
+        <li><a href="index.html#offers">Services</a></li>
         <li><a href="index.html#contact" class="nav-cta">Let's Talk</a></li>
       </ul>
-      <button class="hamburger" id="hamburger" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </nav>
+  <span id="main" tabindex="-1"></span>
 
   <!-- ── Hero ── -->
   <section class="about-hero reveal">
@@ -253,10 +266,10 @@
       <div class="section-label"><span class="num">04</span> Open to</div>
       <h2>What I'm <span class="accent">looking for</span>.</h2>
       <div class="creds-grid">
-        <div class="cred-card"><div class="cred-label">Role</div><div class="cred-value">Remote UX/UI Designer</div></div>
-        <div class="cred-card"><div class="cred-label">Role</div><div class="cred-value">Senior Graphic Designer</div></div>
+        <div class="cred-card"><div class="cred-label">Projects</div><div class="cred-value">Freelance &amp; studio work for startups, SaaS, agencies and growing brands</div></div>
         <div class="cred-card"><div class="cred-label">Role</div><div class="cred-value">Product Designer</div></div>
-        <div class="cred-card"><div class="cred-label">Format</div><div class="cred-value">Freelance / Contract / Remote</div></div>
+        <div class="cred-card"><div class="cred-label">Role</div><div class="cred-value">Remote UX/UI Designer</div></div>
+        <div class="cred-card"><div class="cred-label">Role</div><div class="cred-value">Brand &amp; Web Designer</div></div>
       </div>
     </div>
   </section>
@@ -265,11 +278,11 @@
   <section class="about-cta reveal">
     <div class="container">
       <h2>Like what you see? Let's <span class="accent">connect</span>.</h2>
-      <p>I'm always open to new projects, collaborations, and interesting conversations.</p>
+      <p>Tell me what you're building. I reply within 24 hours, Monday to Friday.</p>
       <div class="cta-links">
-        <a href="mailto:amine.azd@gmail.com" class="cta-link primary">Get in Touch</a>
-        <a href="https://www.linkedin.com/in/azennoud-mohamed-amine/" target="_blank" class="cta-link secondary">LinkedIn</a>
-        <a href="https://www.behance.net/amine_yaga" target="_blank" class="cta-link secondary">Behance</a>
+        <a href="mailto:contact@amadesign.online?subject=New%20project" class="cta-link primary">Get in Touch</a>
+        <a href="https://www.linkedin.com/in/azennoud-mohamed-amine/" target="_blank" rel="noopener" class="cta-link secondary">LinkedIn</a>
+        <a href="https://www.behance.net/amine_yaga" target="_blank" rel="noopener" class="cta-link secondary">Behance</a>
       </div>
     </div>
   </section>
@@ -284,7 +297,7 @@
   </footer>
 
   <script>
-    document.getElementById('hamburger').addEventListener('click', () => { document.getElementById('navLinks').classList.toggle('open'); });
+    document.getElementById('hamburger').addEventListener('click', (e) => { const open = document.getElementById('navLinks').classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', String(open)); });
     document.getElementById('navLinks').querySelectorAll('a').forEach(l => l.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open')));
     const ro = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); } }); }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
     document.querySelectorAll('.reveal').forEach(el => ro.observe(el));

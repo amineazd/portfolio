@@ -1,6 +1,6 @@
 # Mohamed Amine — Portfolio Website
 
-A futuristic, dark-mode portfolio website for a UX/UI & Graphic Designer with 9+ years of experience.
+Portfolio of Mohamed Amine (amadesign), UX/UI & Product Designer with 9+ years across brand and digital. Live at https://amadesign.online
 
 ![Portfolio Preview](https://img.shields.io/badge/status-live-c8ff00?style=for-the-badge&labelColor=0a0a0f)
 ![HTML](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
@@ -37,7 +37,7 @@ A futuristic, dark-mode portfolio website for a UX/UI & Graphic Designer with 9+
 
 1. Clone the repo:
    ```bash
-   git clone https://github.com/YOUR_USERNAME/portfolio.git
+   git clone https://github.com/amineazd/portfolio.git
    ```
 2. Open `index.html` in your browser — no build step required.
 

@@ -483,6 +483,7 @@
       font-family: var(--font-display);
       font-weight: 800;
       font-size: 2.5rem;
+      white-space: nowrap;
       letter-spacing: -0.04em;
       color: var(--text-primary);
       line-height: 1;
@@ -2273,4 +2274,177 @@
     .services-heading .word.accent-word {
       color: var(--accent);
       font-style: italic;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       WAYS TO WORK TOGETHER — offers
+    ═══════════════════════════════════════════════════════════════ */
+    .offers { padding: 140px 0 60px; }
+
+    .offers-header {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 56px;
+    }
+
+    .offers-heading {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      letter-spacing: -0.03em;
+    }
+
+    .offers-intro {
+      max-width: 560px;
+      color: var(--text-secondary);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .offers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .offer-card {
+      display: flex;
+      flex-direction: column;
+      padding: 36px 32px 32px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: border-color 0.3s var(--ease-out), background 0.3s var(--ease-out);
+    }
+
+    .offer-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-hover);
+    }
+
+    .offer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+    }
+
+    .offer-time {
+      color: var(--accent);
+      padding: 6px 12px;
+      border-radius: 100px;
+      background: var(--accent-dim);
+    }
+
+    .offer-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .offer-desc {
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+
+    .offer-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .offer-list li {
+      padding: 6px 14px;
+      border-radius: 100px;
+      border: 1px solid var(--border-hover);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+
+    .offer-proof {
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      margin-top: auto;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .offer-proof span {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-right: 8px;
+    }
+
+    .offer-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 20px;
+      font-weight: 600;
+      color: var(--accent);
+      align-self: flex-start;
+    }
+
+    .offer-cta .lucide-icon { width: 16px; height: 16px; transition: transform 0.3s var(--ease-out); }
+    .offer-cta:hover .lucide-icon { transform: translate(2px, -2px); }
+
+    @media (max-width: 768px) {
+      .offers { padding: 96px 0 40px; }
+      .offers-grid { grid-template-columns: 1fr; }
+      .offer-card { padding: 28px 22px 24px; }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       ACCESSIBILITY — focus, skip link, reduced motion
+    ═══════════════════════════════════════════════════════════════ */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .contact-link:focus-visible,
+    .nav-cta:focus-visible { border-radius: 100px; }
+
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 10001;
+      padding: 12px 20px;
+      border-radius: 100px;
+      background: var(--accent);
+      color: var(--bg-primary);
+      font-weight: 600;
+      transform: translateY(-200%);
+      transition: transform 0.2s ease;
+    }
+
+    .skip-link:focus { transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .cursor-glow { display: none; }
     }

@@ -54,6 +54,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="loading">
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ═══════════════════════════════════════════════════════════
        PRELOADER — amadesign. logo animation
@@ -89,16 +90,18 @@
       <ul class="nav-links" id="navLinks">
         <li><a href="about.html">About</a></li>
         <li><a href="#work">Work</a></li>
+        <li><a href="#offers">Services</a></li>
         <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
       </ul>
 
-      <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false">
         <span></span>
         <span></span>
         <span></span>
       </button>
     </div>
   </nav>
+  <span id="main" tabindex="-1"></span>
 
   <!-- ═══════════════════════════════════════════════════════════
        LAUGON-STYLE HERO — Window text effect over portrait
@@ -153,7 +156,7 @@
           experiences — for startups, agencies, and growing brands.
         </p>
           <div class="hero-ctas">
-            <a href="#contact" class="contact-link primary">Start a project</a>
+            <a href="#offers" class="contact-link primary">Start a project</a>
             <a href="#work" class="contact-link secondary">See the work</a>
           </div>
         </div>
@@ -493,11 +496,59 @@
   </section>
 
   <!-- ═══════════════════════════════════════════════════════════
+       WAYS TO WORK TOGETHER — productised offers
+       PRICE NEEDED: add a "from" price per offer once Amine confirms.
+  ═══════════════════════════════════════════════════════════ -->
+  <section class="offers" id="offers">
+    <div class="container">
+      <div class="section-label reveal"><span class="num">04</span> Work with me</div>
+      <div class="offers-header reveal">
+        <h2 class="offers-heading split-heading">Four ways to start.</h2>
+        <p class="offers-intro">Clear scope, a fixed timeline, and a written quote within 48 hours. Not sure which fits? Send a short note and we'll pick together.</p>
+      </div>
+      <div class="offers-grid stagger">
+        <article class="offer-card">
+          <div class="offer-top"><span class="offer-num">01</span><span class="offer-time">≈ 1 week</span></div>
+          <h3 class="offer-title">UX &amp; conversion audit</h3>
+          <p class="offer-desc">A prioritised list of what is costing you enquiries or sales, and how to fix each one.</p>
+          <ul class="offer-list"><li>Heuristic review</li><li>Funnel &amp; analytics read</li><li>Fix list by impact</li></ul>
+          <p class="offer-proof"><span>Proof</span> Manuka Honey: 23 issues found</p>
+          <a class="offer-cta" href="mailto:contact@amadesign.online?subject=UX%20audit&amp;body=Hi%20Amine%2C%0A%0AProject%3A%20%0AWhat%20I%20need%3A%20%0ATimeline%3A%20%0ABudget%20range%3A%20%0AWebsite%20%28if%20any%29%3A%20%0A">Start with this <i data-lucide="arrow-up-right" class="lucide-icon"></i></a>
+        </article>
+        <article class="offer-card">
+          <div class="offer-top"><span class="offer-num">02</span><span class="offer-time">3–4 weeks</span></div>
+          <h3 class="offer-title">Website or landing page</h3>
+          <p class="offer-desc">A site built around the questions your visitors need answered before they get in touch.</p>
+          <ul class="offer-list"><li>Structure &amp; copy flow</li><li>UI design</li><li>WordPress / Elementor build or dev handoff</li></ul>
+          <p class="offer-proof"><span>Proof</span> VGK Village, Haushaltsankauf24</p>
+          <a class="offer-cta" href="mailto:contact@amadesign.online?subject=Website%20project&amp;body=Hi%20Amine%2C%0A%0AProject%3A%20%0AWhat%20I%20need%3A%20%0ATimeline%3A%20%0ABudget%20range%3A%20%0AWebsite%20%28if%20any%29%3A%20%0A">Start with this <i data-lucide="arrow-up-right" class="lucide-icon"></i></a>
+        </article>
+        <article class="offer-card">
+          <div class="offer-top"><span class="offer-num">03</span><span class="offer-time">4–8 weeks</span></div>
+          <h3 class="offer-title">E-commerce &amp; product UX</h3>
+          <p class="offer-desc">Shopify stores and SaaS flows, from research and wireframes to hi-fi UI and handoff.</p>
+          <ul class="offer-list"><li>Research &amp; IA</li><li>Wireframes &amp; prototype</li><li>Design system &amp; handoff</li></ul>
+          <p class="offer-proof"><span>Proof</span> AZARO, Skillz-up</p>
+          <a class="offer-cta" href="mailto:contact@amadesign.online?subject=Product%20/%20e-commerce%20UX&amp;body=Hi%20Amine%2C%0A%0AProject%3A%20%0AWhat%20I%20need%3A%20%0ATimeline%3A%20%0ABudget%20range%3A%20%0AWebsite%20%28if%20any%29%3A%20%0A">Start with this <i data-lucide="arrow-up-right" class="lucide-icon"></i></a>
+        </article>
+        <article class="offer-card">
+          <div class="offer-top"><span class="offer-num">04</span><span class="offer-time">4–6 weeks</span></div>
+          <h3 class="offer-title">Brand + web launch</h3>
+          <p class="offer-desc">A new identity and the website that carries it, designed as one system from day one.</p>
+          <ul class="offer-list"><li>Logo &amp; identity system</li><li>Brand guidelines</li><li>Launch website</li></ul>
+          <p class="offer-proof"><span>Proof</span> VGK Village: brand + site in 4 weeks</p>
+          <a class="offer-cta" href="mailto:contact@amadesign.online?subject=Brand%20and%20web%20launch&amp;body=Hi%20Amine%2C%0A%0AProject%3A%20%0AWhat%20I%20need%3A%20%0ATimeline%3A%20%0ABudget%20range%3A%20%0AWebsite%20%28if%20any%29%3A%20%0A">Start with this <i data-lucide="arrow-up-right" class="lucide-icon"></i></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
        DESIGN PROCESS
   ═══════════════════════════════════════════════════════════ -->
   <section class="process" id="process">
     <div class="container">
-      <div class="section-label reveal"><span class="num">04</span> Process</div>
+      <div class="section-label reveal"><span class="num">05</span> Process</div>
 
       <h2 class="process-heading split-heading reveal">
         How I work.
@@ -562,7 +613,7 @@
   ═══════════════════════════════════════════════════════════ -->
   <section class="tools" id="tools">
     <div class="container">
-      <div class="section-label reveal"><span class="num">05</span> Toolkit</div>
+      <div class="section-label reveal"><span class="num">06</span> Toolkit</div>
 
       <h2 class="tools-heading split-heading reveal">Tools I use daily.</h2>
 
@@ -737,7 +788,7 @@
   ═══════════════════════════════════════════════════════════ -->
   <section class="radar" id="radar">
     <div class="container">
-      <div class="section-label reveal"><span class="num">06</span> Design Radar</div>
+      <div class="section-label reveal"><span class="num">07</span> Design Radar</div>
 
       <h2 class="radar-heading split-heading reveal">What I'm currently exploring.</h2>
       <p class="radar-sub reveal">The ideas, tools, and shifts shaping how I think about design right now.</p>
@@ -783,27 +834,27 @@
   <section class="contact" id="contact">
     <div class="container">
       <div class="contact-inner reveal">
-        <div class="section-label" style="justify-content: center;"><span class="num">07</span> Contact</div>
+        <div class="section-label" style="justify-content: center;"><span class="num">08</span> Contact</div>
 
         <h2 class="contact-heading split-heading">
           Let's build<br>something <span class="accent">great</span>.
         </h2>
 
         <p class="contact-sub">
-          Got a project in mind? I'm currently accepting new clients
-          and always open to interesting collaborations.
+          Got a project in mind? Tell me what you're building, your timeline and
+          a rough budget. I reply within 24 hours, Monday to Friday.
         </p>
 
         <div class="contact-links">
-          <a href="mailto:contact@amadesign.online" class="contact-link primary">
+          <a href="mailto:contact@amadesign.online?subject=New%20project&amp;body=Hi%20Amine%2C%0A%0AProject%3A%20%0AWhat%20I%20need%3A%20%0ATimeline%3A%20%0ABudget%20range%3A%20%0AWebsite%20%28if%20any%29%3A%20%0A" class="contact-link primary">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
             contact@amadesign.online
           </a>
-          <a href="https://www.linkedin.com/in/azennoud-mohamed-amine/" target="_blank" class="contact-link secondary">
+          <a href="https://www.linkedin.com/in/azennoud-mohamed-amine/" target="_blank" rel="noopener" class="contact-link secondary">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
             LinkedIn
           </a>
-          <a href="https://www.behance.net/amine_yaga" target="_blank" class="contact-link secondary">
+          <a href="https://www.behance.net/amine_yaga" target="_blank" rel="noopener" class="contact-link secondary">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7h-7M22 12h-7M16.5 4.5a2.5 2.5 0 0 1 0 5H15M16.5 14.5a2.5 2.5 0 0 1 0 5H15M2 4h8.5a3.5 3.5 0 0 1 0 7H2zm0 7h9.5a3.5 3.5 0 0 1 0 7H2z"/></svg>
             Behance
           </a>
@@ -825,7 +876,7 @@
 
 
   <!-- Lucide Icons CDN — load before app.js so init can find it -->
-  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.js"></script>
 
   <!-- Main app script -->
   <script src="app.js"></script>
