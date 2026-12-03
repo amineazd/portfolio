@@ -359,6 +359,62 @@
     })();
 
     /* ═══════════════════════════════════════════════════════════
+       HERO NEGATIVE LENS
+       The portrait is kept dark. A difference-blend disc trails the
+       cursor: a small dot over the background, a full lens when it
+       reaches the face, so the face is only revealed in negative.
+       Face position is mapped from image coords through the cover
+       crop, so it stays right at any viewport size.
+    ═══════════════════════════════════════════════════════════ */
+    (function initLhHeroLens() {
+      const heroEl = document.getElementById('lhHero');
+      const lens = document.getElementById('lhHeroLens');
+      if (!heroEl || !lens || typeof gsap === 'undefined') return;
+      if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+      const IMG_W = 1672, IMG_H = 941;          // assets/hero_portrait.png
+      const FACE = { x: 0.53, y: 0.40, r: 0.20 }; // face centre + reach, image units
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const dur = reduce ? 0 : 0.5;
+
+      gsap.set(lens, { x: -400, y: -400, scale: 0 });
+      const xTo = gsap.quickTo(lens, 'x', { duration: reduce ? 0 : 0.35, ease: 'power3.out' });
+      const yTo = gsap.quickTo(lens, 'y', { duration: reduce ? 0 : 0.35, ease: 'power3.out' });
+
+      let face = { x: 0, y: 0, r: 0 };
+      function measure() {
+        const w = heroEl.clientWidth, h = heroEl.clientHeight;
+        const s = Math.max(w / IMG_W, h / IMG_H);
+        const ox = (w - IMG_W * s) / 2, oy = (h - IMG_H * s) / 2;
+        face = { x: ox + FACE.x * IMG_W * s, y: oy + FACE.y * IMG_H * s, r: FACE.r * IMG_H * s };
+      }
+      measure();
+      window.addEventListener('resize', measure);
+
+      let open = null;
+      function setOpen(v) {
+        if (v === open) return;
+        open = v;
+        gsap.to(lens, { scale: v ? 1 : 0.06, duration: dur, ease: v ? 'expo.out' : 'power3.out', overwrite: 'auto' });
+      }
+
+      heroEl.addEventListener('mousemove', (e) => {
+        const r = heroEl.getBoundingClientRect();
+        const x = e.clientX - r.left, y = e.clientY - r.top;
+        xTo(x); yTo(y);
+        setOpen(Math.hypot(x - face.x, y - face.y) < face.r);
+      });
+      heroEl.addEventListener('mouseenter', (e) => {
+        const r = heroEl.getBoundingClientRect();
+        gsap.set(lens, { x: e.clientX - r.left, y: e.clientY - r.top });
+      });
+      heroEl.addEventListener('mouseleave', () => {
+        open = null;
+        gsap.to(lens, { scale: 0, duration: dur, ease: 'power2.out', overwrite: 'auto' });
+      });
+    })();
+
+    /* ═══════════════════════════════════════════════════════════
        FREESTYLE SERVICES SECTION — GSAP + ScrollTrigger
        Bulletproof version: waits for window.load (preloader done),
        sets initial states via gsap.set() ONLY (never CSS), wraps
