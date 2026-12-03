@@ -503,6 +503,19 @@
       .reveal { opacity: 1 !important; transform: none !important; }
     }
   </style>
+  <style>
+    /* Split theme — light content sections (dark hero, mockups, CTA stay dark) */
+    .is-light {
+      --bg-primary: #f3f0e9; --bg-secondary: #ebe7dd; --bg-card: #ffffff; --bg-card-hover: #fbfaf6; --bg-elevated: #ffffff;
+      --text-primary: #141418; --text-secondary: #56535d; --text-muted: #85828d; --text-accent: #141418;
+      --accent-dim: rgba(200, 255, 0, 0.45); --border: rgba(20, 20, 24, 0.09); --border-hover: rgba(20, 20, 24, 0.22);
+      --glass: rgba(20, 20, 24, 0.02); --ink-accent: #4a6b00; --accent: #4a6b00;
+      background: var(--bg-primary); color: var(--text-primary); position: relative; z-index: 1;
+    }
+    .is-light .accent { color: var(--text-primary) !important; background: linear-gradient(transparent 58%, #c8ff00 58%, #c8ff00 92%, transparent 92%); }
+    .is-light .section-label .num, .is-light .section-num, .is-light .cred-label, .is-light .process-num, .is-light .step-num, .is-light .impact-number, .is-light .stat-value { color: var(--ink-accent) !important; }
+    .is-light :focus-visible { outline-color: #141418; }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -590,7 +603,7 @@
   <!-- ═══════════════════════════════════════════════════════════
        02 — OVERVIEW
   ═══════════════════════════════════════════════════════════ -->
-  <section class="content-section">
+  <section class="content-section is-light">
     <div class="container">
       <div class="reveal">
         <div class="mockup-section-label"><span class="num">02</span> Overview</div>
@@ -605,7 +618,7 @@
   <!-- ═══════════════════════════════════════════════════════════
        03 — DIAGNOSIS
   ═══════════════════════════════════════════════════════════ -->
-  <section class="content-section" style="padding-top: 0;">
+  <section class="content-section is-light" style="padding-top: 0;">
     <div class="container">
       <div class="reveal">
         <div class="mockup-section-label"><span class="num">03</span> Diagnosis</div>
@@ -640,7 +653,7 @@
   <!-- ═══════════════════════════════════════════════════════════
        04 — PROCESS
   ═══════════════════════════════════════════════════════════ -->
-  <section class="content-section" style="padding-top: 0;">
+  <section class="content-section is-light" style="padding-top: 0;">
     <div class="container">
       <div class="reveal">
         <div class="mockup-section-label"><span class="num">04</span> Process</div>
@@ -726,7 +739,7 @@
   <!-- ═══════════════════════════════════════════════════════════
        07 — KEY DECISIONS
   ═══════════════════════════════════════════════════════════ -->
-  <section class="content-section">
+  <section class="content-section is-light">
     <div class="container">
       <div class="reveal">
         <div class="mockup-section-label"><span class="num">07</span> Key Decisions</div>
@@ -781,7 +794,7 @@
   <!-- ═══════════════════════════════════════════════════════════
        08 — MOBILE
   ═══════════════════════════════════════════════════════════ -->
-  <section class="content-section" style="padding-top: 0;">
+  <section class="content-section is-light" style="padding-top: 0;">
     <div class="container">
       <div class="split">
         <div class="reveal">
@@ -803,7 +816,7 @@
   <!-- ═══════════════════════════════════════════════════════════
        09 — DESIGN SYSTEM
   ═══════════════════════════════════════════════════════════ -->
-  <section class="content-section" style="padding-top: 0;">
+  <section class="content-section is-light" style="padding-top: 0;">
     <div class="container">
       <div class="reveal">
         <div class="mockup-section-label"><span class="num">09</span> Design System</div>
@@ -843,7 +856,7 @@
   <!-- ═══════════════════════════════════════════════════════════
        10 — OUTCOME
   ═══════════════════════════════════════════════════════════ -->
-  <section class="content-section" style="padding-top: 0;">
+  <section class="content-section is-light" style="padding-top: 0;">
     <div class="container">
       <div class="reveal">
         <div class="mockup-section-label"><span class="num">10</span> Outcome</div>

@@ -148,6 +148,19 @@
       .reveal { opacity: 1 !important; transform: none !important; }
     }
   </style>
+  <style>
+    /* Split theme — light content sections (dark hero, mockups, CTA stay dark) */
+    .is-light {
+      --bg-primary: #f3f0e9; --bg-secondary: #ebe7dd; --bg-card: #ffffff; --bg-card-hover: #fbfaf6; --bg-elevated: #ffffff;
+      --text-primary: #141418; --text-secondary: #56535d; --text-muted: #85828d; --text-accent: #141418;
+      --accent-dim: rgba(200, 255, 0, 0.45); --border: rgba(20, 20, 24, 0.09); --border-hover: rgba(20, 20, 24, 0.22);
+      --glass: rgba(20, 20, 24, 0.02); --ink-accent: #4a6b00; --accent: #4a6b00;
+      background: var(--bg-primary); color: var(--text-primary); position: relative; z-index: 1;
+    }
+    .is-light .accent { color: var(--text-primary) !important; background: linear-gradient(transparent 58%, #c8ff00 58%, #c8ff00 92%, transparent 92%); }
+    .is-light .section-label .num, .is-light .section-num, .is-light .cred-label, .is-light .process-num, .is-light .step-num, .is-light .impact-number, .is-light .stat-value { color: var(--ink-accent) !important; }
+    .is-light :focus-visible { outline-color: #141418; }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -178,7 +191,7 @@
   </section>
 
   <!-- ── Bio ── -->
-  <section class="content-section reveal">
+  <section class="content-section is-light reveal">
     <div class="container">
       <div class="section-label"><span class="num">00</span> A little about me</div>
       <h2>Hey, I'm Mohamed <span class="accent">Amine</span></h2>
@@ -191,7 +204,7 @@
   </section>
 
   <!-- ── Values ── -->
-  <section class="content-section reveal">
+  <section class="content-section is-light reveal">
     <div class="container">
       <div class="section-label"><span class="num">01</span> Working with me</div>
       <h2>What you can <span class="accent">expect</span>.</h2>
@@ -221,7 +234,7 @@
   </section>
 
   <!-- ── Experience ── -->
-  <section class="content-section reveal">
+  <section class="content-section is-light reveal">
     <div class="container">
       <div class="section-label"><span class="num">02</span> Experience</div>
       <h2>Where I've <span class="accent">been</span>.</h2>
@@ -247,7 +260,7 @@
   </section>
 
   <!-- ── Credentials ── -->
-  <section class="content-section reveal">
+  <section class="content-section is-light reveal">
     <div class="container">
       <div class="section-label"><span class="num">03</span> Education</div>
       <h2><span class="accent">Credentials</span>.</h2>
@@ -261,7 +274,7 @@
   </section>
 
   <!-- ── Open To ── -->
-  <section class="content-section reveal">
+  <section class="content-section is-light reveal">
     <div class="container">
       <div class="section-label"><span class="num">04</span> Open to</div>
       <h2>What I'm <span class="accent">looking for</span>.</h2>
