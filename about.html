@@ -4,6 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About — Mohamed Amine — amadesign</title>
+  <meta name="description" content="From print and brand systems to web and product UX: 9+ years of design, a Google UX certificate, and how I work with startups, agencies and growing brands.">
+  <link rel="canonical" href="https://amadesign.online/about.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="amadesign">
+  <meta property="og:url" content="https://amadesign.online/about.html">
+  <meta property="og:title" content="About — Mohamed Amine — amadesign">
+  <meta property="og:description" content="From print and brand systems to web and product UX: 9+ years of design, a Google UX certificate, and how I work with startups, agencies and growing brands.">
+  <meta property="og:image" content="https://amadesign.online/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="About — Mohamed Amine — amadesign">
+  <meta name="twitter:description" content="From print and brand systems to web and product UX: 9+ years of design, a Google UX certificate, and how I work with startups, agencies and growing brands.">
+  <meta name="twitter:image" content="https://amadesign.online/assets/og-image.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
@@ -124,8 +138,32 @@
       .cta-links { flex-direction: column; align-items: center; }
     }
   </style>
+  <style>
+    /* Accessibility — focus, skip link, reduced motion */
+    :focus-visible { outline: 2px solid #c8ff00; outline-offset: 3px; border-radius: 4px; }
+    .skip-link { position: fixed; top: 12px; left: 12px; z-index: 10001; padding: 12px 20px; border-radius: 100px; background: #c8ff00; color: #0a0a0f; font-weight: 600; transform: translateY(-200%); transition: transform 0.2s ease; }
+    .skip-link:focus { transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+  <style>
+    /* Split theme — light content sections (dark hero, mockups, CTA stay dark) */
+    .is-light {
+      --bg-primary: #f3f0e9; --bg-secondary: #ebe7dd; --bg-card: #ffffff; --bg-card-hover: #fbfaf6; --bg-elevated: #ffffff;
+      --text-primary: #141418; --text-secondary: #56535d; --text-muted: #85828d; --text-accent: #141418;
+      --accent-dim: rgba(200, 255, 0, 0.45); --border: rgba(20, 20, 24, 0.09); --border-hover: rgba(20, 20, 24, 0.22);
+      --glass: rgba(20, 20, 24, 0.02); --ink-accent: #4a6b00; --accent: #4a6b00;
+      background: var(--bg-primary); color: var(--text-primary); position: relative; z-index: 1;
+    }
+    .is-light .accent { color: var(--text-primary) !important; background: linear-gradient(transparent 58%, #c8ff00 58%, #c8ff00 92%, transparent 92%); }
+    .is-light .section-label .num, .is-light .section-num, .is-light .cred-label, .is-light .process-num, .is-light .step-num, .is-light .impact-number, .is-light .stat-value { color: var(--ink-accent) !important; }
+    .is-light :focus-visible { outline-color: #141418; }
+  </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="noise-overlay"></div>
 
   <!-- ── Navbar (matches homepage) ── -->
@@ -135,11 +173,13 @@
       <ul class="nav-links" id="navLinks">
         <li><a href="about.html">About</a></li>
         <li><a href="index.html#work">Work</a></li>
+        <li><a href="index.html#offers">Services</a></li>
         <li><a href="index.html#contact" class="nav-cta">Let's Talk</a></li>
       </ul>
-      <button class="hamburger" id="hamburger" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </nav>
+  <span id="main" tabindex="-1"></span>
 
   <!-- ── Hero ── -->
   <section class="about-hero reveal">
@@ -151,7 +191,7 @@
   </section>
 
   <!-- ── Bio ── -->
-  <section class="content-section reveal">
+  <section class="content-section is-light reveal">
     <div class="container">
       <div class="section-label"><span class="num">00</span> A little about me</div>
       <h2>Hey, I'm Mohamed <span class="accent">Amine</span></h2>
@@ -164,7 +204,7 @@
   </section>
 
   <!-- ── Values ── -->
-  <section class="content-section reveal">
+  <section class="content-section is-light reveal">
     <div class="container">
       <div class="section-label"><span class="num">01</span> Working with me</div>
       <h2>What you can <span class="accent">expect</span>.</h2>
@@ -194,7 +234,7 @@
   </section>
 
   <!-- ── Experience ── -->
-  <section class="content-section reveal">
+  <section class="content-section is-light reveal">
     <div class="container">
       <div class="section-label"><span class="num">02</span> Experience</div>
       <h2>Where I've <span class="accent">been</span>.</h2>
@@ -220,7 +260,7 @@
   </section>
 
   <!-- ── Credentials ── -->
-  <section class="content-section reveal">
+  <section class="content-section is-light reveal">
     <div class="container">
       <div class="section-label"><span class="num">03</span> Education</div>
       <h2><span class="accent">Credentials</span>.</h2>
@@ -234,15 +274,15 @@
   </section>
 
   <!-- ── Open To ── -->
-  <section class="content-section reveal">
+  <section class="content-section is-light reveal">
     <div class="container">
       <div class="section-label"><span class="num">04</span> Open to</div>
       <h2>What I'm <span class="accent">looking for</span>.</h2>
       <div class="creds-grid">
-        <div class="cred-card"><div class="cred-label">Role</div><div class="cred-value">Remote UX/UI Designer</div></div>
-        <div class="cred-card"><div class="cred-label">Role</div><div class="cred-value">Senior Graphic Designer</div></div>
+        <div class="cred-card"><div class="cred-label">Projects</div><div class="cred-value">Freelance &amp; studio work for startups, SaaS, agencies and growing brands</div></div>
         <div class="cred-card"><div class="cred-label">Role</div><div class="cred-value">Product Designer</div></div>
-        <div class="cred-card"><div class="cred-label">Format</div><div class="cred-value">Freelance / Contract / Remote</div></div>
+        <div class="cred-card"><div class="cred-label">Role</div><div class="cred-value">Remote UX/UI Designer</div></div>
+        <div class="cred-card"><div class="cred-label">Role</div><div class="cred-value">Brand &amp; Web Designer</div></div>
       </div>
     </div>
   </section>
@@ -251,11 +291,11 @@
   <section class="about-cta reveal">
     <div class="container">
       <h2>Like what you see? Let's <span class="accent">connect</span>.</h2>
-      <p>I'm always open to new projects, collaborations, and interesting conversations.</p>
+      <p>Tell me what you're building. I reply within 24 hours, Monday to Friday.</p>
       <div class="cta-links">
-        <a href="mailto:amine.azd@gmail.com" class="cta-link primary">Get in Touch</a>
-        <a href="https://www.linkedin.com/in/azennoud-mohamed-amine/" target="_blank" class="cta-link secondary">LinkedIn</a>
-        <a href="https://www.behance.net/amine_yaga" target="_blank" class="cta-link secondary">Behance</a>
+        <a href="mailto:contact@amadesign.online?subject=New%20project" class="cta-link primary">Get in Touch</a>
+        <a href="https://www.linkedin.com/in/azennoud-mohamed-amine/" target="_blank" rel="noopener" class="cta-link secondary">LinkedIn</a>
+        <a href="https://www.behance.net/amine_yaga" target="_blank" rel="noopener" class="cta-link secondary">Behance</a>
       </div>
     </div>
   </section>
@@ -270,7 +310,7 @@
   </footer>
 
   <script>
-    document.getElementById('hamburger').addEventListener('click', () => { document.getElementById('navLinks').classList.toggle('open'); });
+    document.getElementById('hamburger').addEventListener('click', (e) => { const open = document.getElementById('navLinks').classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', String(open)); });
     document.getElementById('navLinks').querySelectorAll('a').forEach(l => l.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open')));
     const ro = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); } }); }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
     document.querySelectorAll('.reveal').forEach(el => ro.observe(el));

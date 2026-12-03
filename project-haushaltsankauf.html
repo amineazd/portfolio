@@ -4,10 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Haushaltsankauf24 — Household Clearance, NRW — amadesign</title>
+  <meta name="description" content="Haushaltsankauf24 case study: moving a household clearance business in NRW to a new domain and rebuilding the site around coverage, cost and response time.">
+  <link rel="canonical" href="https://amadesign.online/project-haushaltsankauf.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="amadesign">
+  <meta property="og:url" content="https://amadesign.online/project-haushaltsankauf.html">
+  <meta property="og:title" content="Haushaltsankauf24 — Household Clearance, NRW — amadesign">
+  <meta property="og:description" content="Haushaltsankauf24 case study: moving a household clearance business in NRW to a new domain and rebuilding the site around coverage, cost and response time.">
+  <meta property="og:image" content="https://amadesign.online/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Haushaltsankauf24 — Household Clearance, NRW — amadesign">
+  <meta name="twitter:description" content="Haushaltsankauf24 case study: moving a household clearance business in NRW to a new domain and rebuilding the site around coverage, cost and response time.">
+  <meta name="twitter:image" content="https://amadesign.online/assets/og-image.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@300;400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
 
   <style>
     /* ═══════════════════════════════════════════════════════════════
@@ -372,6 +386,15 @@
     }
 
     /* Next project */
+    .case-cta { padding: 96px 0; border-top: 1px solid var(--border); text-align: center; }
+    .case-cta .accent { color: var(--accent); }
+    .case-cta h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing: -0.03em; margin-bottom: 14px; }
+    .case-cta p { color: var(--text-secondary); max-width: 520px; margin: 0 auto 32px; line-height: 1.7; }
+    .case-cta-links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .case-cta-links a { padding: 14px 28px; border-radius: 100px; font-weight: 600; transition: transform 0.3s, box-shadow 0.3s; }
+    .case-cta-links .primary { background: var(--accent); color: var(--bg-primary); }
+    .case-cta-links .primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(200,255,0,0.25); }
+    .case-cta-links .secondary { border: 1px solid rgba(255,255,255,0.12); color: var(--text-primary); }
     .next-project {
       padding: 100px 0; border-top: 1px solid var(--border);
       text-align: center;
@@ -423,8 +446,32 @@
       .footer-inner { flex-direction: column; gap: 16px; text-align: center; }
     }
   </style>
+  <style>
+    /* Accessibility — focus, skip link, reduced motion */
+    :focus-visible { outline: 2px solid #c8ff00; outline-offset: 3px; border-radius: 4px; }
+    .skip-link { position: fixed; top: 12px; left: 12px; z-index: 10001; padding: 12px 20px; border-radius: 100px; background: #c8ff00; color: #0a0a0f; font-weight: 600; transform: translateY(-200%); transition: transform 0.2s ease; }
+    .skip-link:focus { transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+  <style>
+    /* Split theme — light content sections (dark hero, mockups, CTA stay dark) */
+    .is-light {
+      --bg-primary: #f3f0e9; --bg-secondary: #ebe7dd; --bg-card: #ffffff; --bg-card-hover: #fbfaf6; --bg-elevated: #ffffff;
+      --text-primary: #141418; --text-secondary: #56535d; --text-muted: #85828d; --text-accent: #141418;
+      --accent-dim: rgba(200, 255, 0, 0.45); --border: rgba(20, 20, 24, 0.09); --border-hover: rgba(20, 20, 24, 0.22);
+      --glass: rgba(20, 20, 24, 0.02); --ink-accent: #4a6b00; --accent: #4a6b00;
+      background: var(--bg-primary); color: var(--text-primary); position: relative; z-index: 1;
+    }
+    .is-light .accent { color: var(--text-primary) !important; background: linear-gradient(transparent 58%, #c8ff00 58%, #c8ff00 92%, transparent 92%); }
+    .is-light .section-label .num, .is-light .section-num, .is-light .cred-label, .is-light .process-num, .is-light .step-num, .is-light .impact-number, .is-light .stat-value { color: var(--ink-accent) !important; }
+    .is-light :focus-visible { outline-color: #141418; }
+  </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <div class="noise-overlay"></div>
 
@@ -440,13 +487,15 @@
       <ul class="nav-links" id="navLinks">
         <li><a href="about.html">About</a></li>
         <li><a href="index.html#work">Work</a></li>
+        <li><a href="index.html#offers">Services</a></li>
         <li><a href="index.html#contact" class="nav-cta">Let's Talk</a></li>
       </ul>
-      <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
   </nav>
+  <span id="main" tabindex="-1"></span>
   <!-- ═══════════════════════════════════════════════════════════
        PROJECT HERO
   ═══════════════════════════════════════════════════════════ -->
@@ -493,7 +542,7 @@
     </div>
   </section>
 
-  <section class="content-section">
+  <section class="content-section is-light">
     <div class="container">
       <div class="reveal">
         <div class="mockup-section-label"><span class="num">01</span> Overview</div>
@@ -514,7 +563,7 @@
     </div>
   </section>
 
-  <section class="content-section" style="padding-top: 0;">
+  <section class="content-section is-light" style="padding-top: 0;">
     <div class="container">
       <div class="reveal">
         <div class="mockup-section-label"><span class="num">02</span> Diagnosis</div>
@@ -547,7 +596,7 @@
     </div>
   </section>
 
-  <section class="content-section" style="padding-top: 0;">
+  <section class="content-section is-light" style="padding-top: 0;">
     <div class="container">
       <div class="reveal">
         <div class="mockup-section-label"><span class="num">03</span> Before / After</div>
@@ -562,13 +611,27 @@
   </section>
 
   <!-- ═══════════════════════════════════════════════════════════
+       CASE CTA
+  ═══════════════════════════════════════════════════════════ -->
+  <section class="case-cta reveal">
+    <div class="container">
+      <h2>Have a similar <span class="accent">project</span>?</h2>
+      <p>Tell me what you're building and where it's stuck. I reply within 24 hours with next steps and a scope.</p>
+      <div class="case-cta-links">
+        <a class="primary" href="mailto:contact@amadesign.online?subject=Project%20like%20Haushaltsankauf24">Start a project</a>
+        <a class="secondary" href="index.html#offers">See ways to work together</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
        NEXT PROJECT
   ═══════════════════════════════════════════════════════════ -->
   <section class="next-project">
     <div class="container reveal">
       <div class="next-project-label">Next Project</div>
-      <h2 class="next-project-title">VGK Village Karting</h2>
-      <a href="project-vgk-karting.html">View case study →</a>
+      <h2 class="next-project-title">AZARO</h2>
+      <a href="project-azaro.html">View case study →</a>
     </div>
   </section>
 
@@ -594,7 +657,10 @@
     // Mobile nav toggle
     const hamburger = document.getElementById('hamburger');
     const navLinks = document.getElementById('navLinks');
-    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+    hamburger.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', String(open));
+    });
     navLinks.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => navLinks.classList.remove('open'));
     });
