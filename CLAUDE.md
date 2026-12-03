@@ -21,7 +21,7 @@ Contact on site: contact@amadesign.online
 
 ## Case studies
 
-Next Project chain (circular): Haushaltsankauf24 → VGK → Manuka Honey → Skillz-up → AZARO → Haushaltsankauf24
+Next Project chain (circular, matches homepage order): AZARO → Skillz-up → Manuka Honey → VGK → Haushaltsankauf24 → AZARO
 
 | Page | Status |
 |---|---|
