@@ -679,9 +679,12 @@
             nowEl.textContent = pad(i + 1);
             gsap.fromTo(nowEl, { yPercent: 60 * dir, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.45, ease: 'power3.out' });
             stage.setAttribute('href', cards[i].getAttribute('href'));
+            layers[active].classList.remove('is-active');
+            layers[i].classList.add('is-active');
             active = i;
           }
           rows[0].classList.add('is-active');
+          layers[0].classList.add('is-active');
 
           // Scroll timeline: each step wipes the next media up over the last
           var tl = gsap.timeline({ defaults: { ease: 'none' } });
