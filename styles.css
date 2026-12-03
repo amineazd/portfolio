@@ -2817,6 +2817,7 @@
     .sc-layer .case-media.is-window { padding: 0; align-items: center; }
     .sc-layer .case-window { width: 88%; }
     .case-window.is-narrow { width: 46%; }
+    .case-window.is-board { border-radius: 14px; }
     .case-window.is-narrow .case-window-bar em { transform: none; margin: 0 0 0 auto; }
     .case-window.is-narrow .case-window-view { aspect-ratio: 680 / 982; }
     .case-window-bar em { white-space: nowrap; }
