@@ -564,3 +564,213 @@
         });
       });
     })();
+
+/* ═══════════════════════════════════════════════════════════
+   SELECTED WORK — pinned showcase (desktop, motion allowed)
+   The five .case-card links stay in the HTML as the source of
+   truth (and the mobile / no-JS / reduced-motion layout). On
+   wide screens we build a pinned "index + stage" from them:
+   left = counter, details and project index; right = a stage
+   where each project's media wipes in as you scroll.
+   ═══════════════════════════════════════════════════════════ */
+    (function () {
+      function initWorkShowcase() {
+        if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+        var cases = document.querySelector('#work .cases');
+        if (!cases) return;
+        var cards = Array.prototype.slice.call(cases.querySelectorAll('.case-card'));
+        if (cards.length < 2) return;
+        gsap.registerPlugin(ScrollTrigger);
+
+        var mm = gsap.matchMedia();
+        mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', function () {
+          var total = cards.length;
+          var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+
+          var sc = document.createElement('div');
+          sc.className = 'showcase';
+          sc.innerHTML =
+            '<div class="sc-left">' +
+              '<div class="sc-count"><span class="sc-count-now">01</span><span class="sc-count-sep">/</span><span>' + pad(total) + '</span>' +
+                '<div class="sc-progress"><span class="sc-progress-bar"></span></div></div>' +
+              '<div class="sc-details"></div>' +
+              '<ol class="sc-index"></ol>' +
+            '</div>' +
+            '<a class="sc-stage" href="' + cards[0].getAttribute('href') + '" aria-label="Open case study">' +
+              '<span class="sc-cursor" aria-hidden="true">View<br>case</span>' +
+            '</a>';
+
+          var details = sc.querySelector('.sc-details');
+          var index = sc.querySelector('.sc-index');
+          var stage = sc.querySelector('.sc-stage');
+          var cursor = sc.querySelector('.sc-cursor');
+          var nowEl = sc.querySelector('.sc-count-now');
+          var bar = sc.querySelector('.sc-progress-bar');
+
+          var layers = [], panes = [], rows = [];
+          cards.forEach(function (card, i) {
+            var href = card.getAttribute('href');
+            var glow = card.style.getPropertyValue('--case-glow') || 'transparent';
+
+            // Stage layer: a clone of the card's media
+            var media = card.querySelector('.case-media').cloneNode(true);
+            var layer = document.createElement('div');
+            layer.className = 'sc-layer';
+            layer.style.setProperty('--case-glow', glow);
+            layer.appendChild(media);
+            var big = document.createElement('span');
+            big.className = 'sc-bignum';
+            big.setAttribute('aria-hidden', 'true');
+            big.textContent = pad(i + 1);
+            layer.insertBefore(big, media);
+            stage.insertBefore(layer, cursor);
+            layers.push(layer);
+
+            // Detail pane: meta, title, role, P/D/R, link
+            var pane = document.createElement('div');
+            pane.className = 'sc-pane';
+            var meta = card.querySelector('.case-meta').cloneNode(true);
+            var title = card.querySelector('.case-title').cloneNode(true);
+            var role = card.querySelector('.case-role').cloneNode(true);
+            var pdr = card.querySelector('.case-pdr').cloneNode(true);
+            var link = document.createElement('a');
+            link.className = 'sc-link';
+            link.href = href;
+            link.innerHTML = 'Read the case study <span class="sc-link-arrow">→</span>';
+            [meta, title, role, pdr, link].forEach(function (el) { pane.appendChild(el); });
+            if (i !== 0) pane.setAttribute('aria-hidden', 'true');
+            details.appendChild(pane);
+            panes.push(pane);
+
+            // Index row
+            var li = document.createElement('li');
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.textContent = pad(i + 1);
+            btn.setAttribute('aria-label', 'Show ' + title.textContent.trim());
+            li.appendChild(btn);
+            index.appendChild(li);
+            rows.push(li);
+          });
+
+          cases.parentNode.insertBefore(sc, cases);
+          cases.style.display = 'none';
+
+          // Initial states (set with GSAP, never CSS opacity)
+          gsap.set(layers, { clipPath: 'inset(100% 0% 0% 0%)' });
+          gsap.set(layers[0], { clipPath: 'inset(0% 0% 0% 0%)' });
+          gsap.set(panes, { autoAlpha: 0 });
+          gsap.set(panes[0], { autoAlpha: 1 });
+
+          var active = 0;
+          function setActive(i) {
+            if (i === active) return;
+            var dir = i > active ? 1 : -1;
+            var out = panes[active], inn = panes[i];
+            gsap.to(out.children, { y: -24 * dir, autoAlpha: 0, duration: 0.35, stagger: 0.03, ease: 'power2.in', overwrite: true });
+            gsap.set(out, { autoAlpha: 0, delay: 0.35 });
+            out.setAttribute('aria-hidden', 'true');
+            gsap.set(inn, { autoAlpha: 1 });
+            gsap.fromTo(inn.children, { y: 32 * dir, autoAlpha: 0 },
+              { y: 0, autoAlpha: 1, duration: 0.6, stagger: 0.06, ease: 'power3.out', delay: 0.15, overwrite: true });
+            inn.removeAttribute('aria-hidden');
+            rows[active].classList.remove('is-active');
+            rows[i].classList.add('is-active');
+            nowEl.textContent = pad(i + 1);
+            gsap.fromTo(nowEl, { yPercent: 60 * dir, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.45, ease: 'power3.out' });
+            stage.setAttribute('href', cards[i].getAttribute('href'));
+            active = i;
+          }
+          rows[0].classList.add('is-active');
+
+          // Scroll timeline: each step wipes the next media up over the last
+          var tl = gsap.timeline({ defaults: { ease: 'none' } });
+          tl.addLabel('s0', 0);
+          var stops = [0];
+          for (var i = 1; i < total; i++) {
+            var prev = layers[i - 1], next = layers[i];
+            var at = tl.duration() + (i > 1 ? 0.5 : 0);   // short hold on each project
+            tl.to(next, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1, ease: 'power2.inOut' }, at)
+              .fromTo(next.querySelector('.case-media'), { scale: 1.25, yPercent: 8 }, { scale: 1, yPercent: 0, duration: 1, ease: 'power2.out' }, at)
+              .to(prev.querySelector('.case-media'), { scale: 0.88, yPercent: -6, opacity: 0.35, duration: 1, ease: 'power2.inOut' }, at)
+              .fromTo(next.querySelector('.sc-bignum'), { yPercent: 40 }, { yPercent: 0, duration: 1 }, at)
+              .addLabel('s' + i, at + 1);
+            stops.push(at + 1);
+          }
+
+          var st = ScrollTrigger.create({
+            trigger: sc,
+            start: 'top top',
+            end: function () { return '+=' + (window.innerHeight * 0.9 * (total - 1)); },
+            pin: true,
+            scrub: 0.8,
+            animation: tl,
+            refreshPriority: 1,
+            invalidateOnRefresh: true,
+            snap: {
+              snapTo: 'labelsDirectional',
+              duration: { min: 0.25, max: 0.7 },
+              delay: 0.08,
+              ease: 'power2.inOut',
+            },
+            onUpdate: function (self) {
+              bar.style.transform = 'scaleX(' + Math.max(0.0001, self.progress) + ')';
+              var t = tl.time(), best = 0;
+              for (var k = 1; k < stops.length; k++) if (Math.abs(stops[k] - t) < Math.abs(stops[best] - t)) best = k;
+              setActive(best);
+            },
+          });
+
+          // Index rows scroll to their project
+          rows.forEach(function (li, i) {
+            li.querySelector('button').addEventListener('click', function () {
+              var y = st.start + (st.end - st.start) * (stops[i] / tl.duration());
+              window.scrollTo({ top: y, behavior: 'smooth' });
+            });
+          });
+
+          // "View case" cursor that trails the pointer over the stage
+          var xTo = gsap.quickTo(cursor, 'x', { duration: 0.45, ease: 'power3.out' });
+          var yTo = gsap.quickTo(cursor, 'y', { duration: 0.45, ease: 'power3.out' });
+          function onMove(e) {
+            var r = stage.getBoundingClientRect();
+            xTo(e.clientX - r.left); yTo(e.clientY - r.top);
+          }
+          function onEnter() { gsap.to(cursor, { scale: 1, autoAlpha: 1, duration: 0.35, ease: 'back.out(2)' }); }
+          function onLeave() { gsap.to(cursor, { scale: 0.3, autoAlpha: 0, duration: 0.25 }); }
+          gsap.set(cursor, { scale: 0.3, autoAlpha: 0, xPercent: -50, yPercent: -50 });
+          stage.addEventListener('mousemove', onMove);
+          stage.addEventListener('mouseenter', onEnter);
+          stage.addEventListener('mouseleave', onLeave);
+
+          ScrollTrigger.refresh();
+
+          return function () {
+            stage.removeEventListener('mousemove', onMove);
+            stage.removeEventListener('mouseenter', onEnter);
+            stage.removeEventListener('mouseleave', onLeave);
+            sc.remove();
+            cases.style.display = '';
+          };
+        });
+      }
+
+      if (document.readyState === 'complete') initWorkShowcase();
+      else window.addEventListener('load', initWorkShowcase);
+    })();
+
+/* ═══════════════════════════════════════════════════════════
+   NAVBAR THEME — switch to the light variant while a .is-light
+   section sits under the bar
+   ═══════════════════════════════════════════════════════════ */
+    (function () {
+      var nav = document.getElementById('navbar');
+      var lights = document.querySelectorAll('.is-light');
+      if (!nav || !lights.length || !('IntersectionObserver' in window)) return;
+      var under = new Set();
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) under.add(e.target); else under.delete(e.target); });
+        nav.classList.toggle('on-light', under.size > 0);
+      }, { rootMargin: '0px 0px -94% 0px' });
+      lights.forEach(function (el) { io.observe(el); });
+    })();
