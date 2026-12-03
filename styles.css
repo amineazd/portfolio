@@ -454,6 +454,17 @@
       line-height: 1.7;
     }
 
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .hero-ctas .contact-link {
+      padding: 14px 28px;
+    }
+
     .hero-description strong {
       color: var(--text-primary);
       font-weight: 500;
@@ -488,13 +499,20 @@
 
     /* The "+" suffix on the number — animates in only after the count finishes,
        so the reveal isn't spoiled. JS toggles .is-visible when ready. */
+    /* Real values render by default (no-JS, crawlers, link previews).
+       JS adds .is-counting while it animates from 0, which hides the "+". */
     .stat-number .stat-plus {
       display: inline-block;
-      opacity: 0;
-      transform: translateX(-8px) scale(0.6);
+      opacity: 1;
+      transform: none;
       transition: opacity 0.35s var(--ease-spring), transform 0.5s var(--ease-spring);
       color: var(--accent);
     }
+    .stat-number.is-counting .stat-plus {
+      opacity: 0;
+      transform: translateX(-8px) scale(0.6);
+    }
+
     .stat-number .stat-plus.is-visible {
       opacity: 1;
       transform: translateX(0) scale(1);

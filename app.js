@@ -146,6 +146,10 @@
       const valueEl = numEl.querySelector('.stat-num-value');
       const plusEl  = numEl.querySelector('.stat-plus');
 
+      // Real values ship in the HTML; only animate when motion is welcome.
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      numEl.classList.add('is-counting');
+
       // Find the sibling context element (same parent .stat)
       const statEl    = numEl.closest('.stat');
       const contextEl = statEl ? statEl.querySelector('.stat-context') : null;
@@ -170,7 +174,10 @@
         } else {
           // Number finished landing — reveal the "+" with a slight beat
           if (plusEl) {
-            setTimeout(() => plusEl.classList.add('is-visible'), 80);
+            setTimeout(() => {
+              plusEl.classList.add('is-visible');
+              numEl.classList.remove('is-counting');
+            }, 80);
           }
           // Then type the context label after the "+" has appeared
           if (contextEl) {
@@ -192,6 +199,7 @@
       const text = el.dataset.context || '';
       if (!text || el.dataset.typed === 'true') return;
       el.dataset.typed = 'true';
+      el.textContent = '';
 
       // Build the DOM once with all chars hidden
       const frag = document.createDocumentFragment();
