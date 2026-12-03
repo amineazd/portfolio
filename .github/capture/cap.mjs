@@ -1,16 +1,14 @@
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 const sites = [
-  ['haushaltsankauf', 'https://haushaltsankauf24.de/'],
-  ['manuka', 'https://www.manukaqueenbee.ma/'],
-  ['vgk', 'https://wewoodz-by-pris.com/'],
+  ['vgk', 'https://web.archive.org/web/2026if_/https://wewoodz-by-pris.com/'],
 ];
 fs.mkdirSync('assets/work', { recursive: true });
 const b = await chromium.launch();
 for (const [name, url] of sites) {
   try {
     const p = await b.newPage({ viewport: { width: 1440, height: 900 }, locale: 'fr-FR' });
-    await p.goto(url, { waitUntil: 'networkidle', timeout: 60000 }).catch(() => {});
+    await p.goto(url, { waitUntil: 'networkidle', timeout: 90000 }).catch(() => {});
     await p.waitForTimeout(6000);
     for (const t of ['Accept', 'Accepter', 'Alle akzeptieren', 'Akzeptieren', 'Tout accepter', 'OK', 'Got it', 'J\'accepte']) {
       const btn = p.getByRole('button', { name: t, exact: false }).first();
