@@ -2904,3 +2904,8 @@
       .case-window-bar { height: 26px; }
       .case-window-bar em { font-size: 0.55rem; }
     }
+
+    /* Small phones (≤360px): keep the longest display words inside the viewport */
+    @media (max-width: 360px) {
+      .contact-heading { font-size: 2.1rem; }
+    }

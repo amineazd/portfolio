@@ -961,3 +961,27 @@
       if (document.readyState === 'complete') init();
       else window.addEventListener('load', init);
     })();
+
+/* ═══════════════════════════════════════════════════════════
+   DEEP LINKS — land on index.html#section from other pages
+   The browser jumps to the hash before the preloader, fonts and
+   ScrollTrigger pins have settled, so the section ends up far
+   from where it was. Jump again once layout is final (still
+   under the preloader, so the visitor never sees it).
+   ═══════════════════════════════════════════════════════════ */
+    (function () {
+      if (!location.hash || location.hash.length < 2) return;
+      function land() {
+        var target;
+        try { target = document.querySelector(location.hash); } catch (e) { return; }
+        if (!target) return;
+        if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+        target.scrollIntoView({ behavior: 'instant', block: 'start' });
+      }
+      function schedule() {
+        var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+        fonts.then(function () { setTimeout(land, 500); });
+      }
+      if (document.readyState === 'complete') schedule();
+      else window.addEventListener('load', schedule);
+    })();
