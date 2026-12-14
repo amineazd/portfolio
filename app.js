@@ -520,7 +520,7 @@
     /* ═══════════════════════════════════════════════════════════
        SPLITTEXT — Section heading reveals
        Animates .split-heading elements (about, work, process,
-       tools, radar, contact) with line + word stagger on scroll.
+       tools, radar, contact) with a per-letter build on scroll.
 
        Skips: .hero-headline (custom CSS animation), .services-heading
        (already animated by initServicesFreestyle), .lh-hero__name
@@ -550,28 +550,43 @@
       start.then(() => {
         headings.forEach((heading) => {
           try {
+            // Cutline-style letter build: each character rises in from
+            // below-right out of a soft blur, one after another. Words
+            // stay whole so lines never break mid-word.
             SplitText.create(heading, {
-              type: 'lines, words',
-              mask: 'lines',
-              linesClass: 'split-line',
+              type: 'words, chars',
+              wordsClass: 'split-word',
+              charsClass: 'split-char',
               autoSplit: true,
               onSplit(self) {
                 // Set initial state via GSAP (never CSS) so a failure
                 // can never leave the heading invisible
-                gsap.set(self.words, { yPercent: 110, opacity: 0 });
+                gsap.set(self.chars, { yPercent: 70, xPercent: 35, opacity: 0, filter: 'blur(8px)' });
 
-                return gsap.to(self.words, {
-                  yPercent: 0,
-                  opacity: 1,
-                  duration: 0.9,
-                  ease: 'power3.out',
-                  stagger: 0.045,
+                // On light sections .accent is a lime highlighter: swipe it
+                // in once its letters have landed instead of showing it early
+                const marks = heading.closest('.is-light') ? heading.querySelectorAll('.accent') : [];
+                if (marks.length) gsap.set(marks, { backgroundRepeat: 'no-repeat', backgroundSize: '0% 100%' });
+
+                const tl = gsap.timeline({
                   scrollTrigger: {
                     trigger: heading,
                     start: 'top 85%',
-                    toggleActions: 'play none none reverse',
+                    toggleActions: 'play none none none',
                   },
                 });
+                tl.to(self.chars, {
+                  yPercent: 0,
+                  xPercent: 0,
+                  opacity: 1,
+                  filter: 'blur(0px)',
+                  duration: 0.8,
+                  ease: 'power3.out',
+                  stagger: Math.min(0.035, 1.1 / self.chars.length),
+                  clearProps: 'filter',
+                });
+                if (marks.length) tl.to(marks, { backgroundSize: '100% 100%', duration: 0.6, ease: 'power2.inOut' }, '-=0.35');
+                return tl;
               },
             });
           } catch (err) {
@@ -832,4 +847,141 @@
         nav.classList.toggle('on-light', under.size > 0);
       }, { rootMargin: '0px 0px -94% 0px' });
       lights.forEach(function (el) { io.observe(el); });
+    })();
+
+/* ═══════════════════════════════════════════════════════════
+   CUTLINE MOTION — scroll reveals that fire section by section
+   [data-cut="scrub"]  words go from faint to full as you scroll
+                       (scrubbed), inline .cut-pill images pop in
+   [data-cut="blur"]   words fade in out of a blur, one by one
+   [data-cut="rise"]   children rise + sharpen in sequence
+   .footer-mark        giant wordmark built letter by letter
+   .case-window-view   soft gradient mask wipes the screen in
+                       (stacked/mobile Work layout only)
+   Initial states are set with gsap.set (never CSS), so if GSAP
+   fails everything stays readable. Reduced motion: nothing runs.
+   ═══════════════════════════════════════════════════════════ */
+    (function () {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      function init() {
+        if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined' || typeof SplitText === 'undefined') return;
+        gsap.registerPlugin(SplitText, ScrollTrigger);
+        var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+        fonts.then(function () {
+          [scrubWords, blurWords, riseGroups, footerMark, maskScreens].forEach(function (fn) {
+            try { fn(); } catch (err) { console.warn('[cutline] ' + fn.name + ' skipped:', err); }
+          });
+          ScrollTrigger.refresh();
+        });
+      }
+
+      function scrubWords() {
+        document.querySelectorAll('[data-cut="scrub"]').forEach(function (block) {
+          SplitText.create(block, { type: 'words', wordsClass: 'cut-word' });
+          var items = block.querySelectorAll('.cut-word, .cut-pill');
+          var pills = block.querySelectorAll('.cut-pill');
+          gsap.set(items, { opacity: 0.16 });
+          if (pills.length) gsap.set(pills, { scale: 0.4 });
+          gsap.timeline({
+            scrollTrigger: { trigger: block, start: 'top 82%', end: 'bottom 50%', scrub: 0.6 },
+          })
+            .to(items, { opacity: 1, ease: 'none', duration: 0.4, stagger: 0.1 }, 0);
+          pills.forEach(function (pill) {
+            gsap.to(pill, {
+              scale: 1, ease: 'back.out(2)',
+              scrollTrigger: { trigger: pill, start: 'top 78%', end: 'top 62%', scrub: 0.6 },
+            });
+          });
+        });
+      }
+
+      function blurWords() {
+        document.querySelectorAll('[data-cut="blur"]').forEach(function (block) {
+          var split = SplitText.create(block, { type: 'words', wordsClass: 'cut-word' });
+          gsap.set(split.words, { opacity: 0, y: 10, filter: 'blur(10px)' });
+          gsap.to(split.words, {
+            opacity: 1, y: 0, filter: 'blur(0px)',
+            duration: 0.9, ease: 'power2.out',
+            stagger: Math.min(0.06, 1.4 / split.words.length),
+            clearProps: 'filter,transform',
+            scrollTrigger: { trigger: block, start: 'top 88%', toggleActions: 'play none none none' },
+          });
+        });
+      }
+
+      function riseGroups() {
+        document.querySelectorAll('[data-cut="rise"]').forEach(function (group) {
+          // Hand the group over from the CSS observer to GSAP
+          group.classList.remove('stagger', 'reveal');
+          var kids = Array.prototype.slice.call(group.children);
+          if (!kids.length) return;
+          gsap.set(kids, { opacity: 0.08, y: 70, filter: 'blur(6px)' });
+          gsap.to(kids, {
+            opacity: 1, y: 0, filter: 'blur(0px)',
+            duration: 1.1, ease: 'expo.out', stagger: 0.14,
+            clearProps: 'opacity,transform,filter',
+            scrollTrigger: { trigger: group, start: 'top 85%', toggleActions: 'play none none none' },
+          });
+        });
+      }
+
+      function footerMark() {
+        var mark = document.querySelector('.footer-mark');
+        if (!mark) return;
+        var split = SplitText.create(mark, { type: 'chars', charsClass: 'footer-mark-char' });
+        gsap.set(split.chars, { yPercent: 105, opacity: 0, filter: 'blur(12px)' });
+        gsap.to(split.chars, {
+          yPercent: 0, opacity: 1, filter: 'blur(0px)',
+          duration: 1, ease: 'expo.out', stagger: 0.07,
+          clearProps: 'filter',
+          scrollTrigger: { trigger: mark, start: 'top 98%', toggleActions: 'play none none none' },
+        });
+      }
+
+      function maskScreens() {
+        var mm = gsap.matchMedia();
+        mm.add('(max-width: 1023px)', function () {
+          document.querySelectorAll('.case-window-view').forEach(function (view) {
+            view.classList.add('cut-mask');
+            gsap.fromTo(view, { '--cut-m': '0%' }, {
+              '--cut-m': '140%', ease: 'none',
+              scrollTrigger: { trigger: view, start: 'top 92%', end: 'top 45%', scrub: 0.5 },
+            });
+          });
+          return function () {
+            document.querySelectorAll('.case-window-view').forEach(function (view) {
+              view.classList.remove('cut-mask');
+              view.style.removeProperty('--cut-m');
+            });
+          };
+        });
+      }
+
+      if (document.readyState === 'complete') init();
+      else window.addEventListener('load', init);
+    })();
+
+/* ═══════════════════════════════════════════════════════════
+   DEEP LINKS — land on index.html#section from other pages
+   The browser jumps to the hash before the preloader, fonts and
+   ScrollTrigger pins have settled, so the section ends up far
+   from where it was. Jump again once layout is final (still
+   under the preloader, so the visitor never sees it).
+   ═══════════════════════════════════════════════════════════ */
+    (function () {
+      if (!location.hash || location.hash.length < 2) return;
+      function land() {
+        var target;
+        try { target = document.querySelector(location.hash); } catch (e) { return; }
+        if (!target) return;
+        if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+        target.scrollIntoView({ behavior: 'instant', block: 'start' });
+      }
+      function schedule() {
+        var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+        fonts.then(function () { setTimeout(land, 500); });
+      }
+      if (document.readyState === 'complete') schedule();
+      else window.addEventListener('load', schedule);
     })();
