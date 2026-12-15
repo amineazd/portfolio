@@ -164,8 +164,6 @@
        CUTLINE MOTION — support styles (animation lives in app.js)
     ═══════════════════════════════════════════════════════════════ */
     .split-heading .split-word { white-space: nowrap; }
-    .split-heading .split-char,
-    .footer-mark-char { will-change: transform, opacity, filter; }
 
     /* Inline image pills inside the About paragraph */
     .cut-pill {
@@ -187,11 +185,6 @@
       object-position: top center;
     }
 
-    /* Soft gradient wipe for project screens (stacked Work layout) */
-    .cut-mask {
-      -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--cut-m, 140%) - 40%), transparent var(--cut-m, 140%));
-              mask-image: linear-gradient(to bottom, #000 calc(var(--cut-m, 140%) - 40%), transparent var(--cut-m, 140%));
-    }
 
     /* ═══════════════════════════════════════════════════════════════
        CURSOR FOLLOWER — A subtle glow that follows the mouse
