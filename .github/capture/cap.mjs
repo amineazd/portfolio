@@ -17,8 +17,12 @@ for (const [name, url] of sites) {
     for (let y = 0; y < 5000; y += 400) { await p.mouse.wheel(0, 400); await p.waitForTimeout(300); }
     await p.evaluate(() => window.scrollTo(0, 0));
     await p.waitForTimeout(6000); // let the section text finish animating back in
-    await p.evaluate(() => document.querySelectorAll('video').forEach(v => { v.pause(); v.currentTime = 1; }));
-    await p.waitForTimeout(2000); // first frames = aerial view of the track
+    await p.mouse.wheel(0, -300); await p.waitForTimeout(1500); // header shows again on scroll up
+    for (const t of [0, 2, 4, 6, 8, 10, 13, 16, 20, 25]) {
+      await p.evaluate(t => document.querySelectorAll('video').forEach(v => { v.pause(); v.currentTime = t; }), t);
+      await p.waitForTimeout(1500);
+      await p.screenshot({ path: `assets/work/_frame-${t}.jpg`, type: 'jpeg', quality: 60 });
+    }
     await p.screenshot({ path: `assets/work/${name}-hero.jpg`, type: 'jpeg', quality: 80 });
     const h = await p.evaluate(() => document.documentElement.scrollHeight);
     if (h > 1200) await p.screenshot({ path: `assets/work/${name}-long.jpg`, type: 'jpeg', quality: 72, fullPage: true, clip: { x: 0, y: 0, width: 1440, height: Math.min(h, 3600) } });
