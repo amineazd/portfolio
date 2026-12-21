@@ -18,7 +18,7 @@
   <meta name="twitter:title" content="Mohamed Amine — UX/UI &amp; Product Designer | amadesign">
   <meta name="twitter:description" content="UX/UI and product designer with 9+ years in brand and digital. I design websites, e-commerce and SaaS products that turn visitors into customers, for startups, agencies and growing brands.">
   <meta name="twitter:image" content="https://amadesign.online/assets/og-image.jpg">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://amadesign.online/#person", "name": "Mohamed Amine Azennoud", "alternateName": "AZENNOUD MOHAMED AMINE", "jobTitle": "UX/UI & Product Designer", "url": "https://amadesign.online/", "image": "https://amadesign.online/assets/hero_portrait.png", "email": "mailto:contact@amadesign.online", "address": {"@type": "PostalAddress", "addressLocality": "Tangier", "addressCountry": "MA"}, "sameAs": ["https://www.linkedin.com/in/azennoud-mohamed-amine/", "https://www.behance.net/amine_yaga"], "knowsAbout": ["UX design", "UI design", "Product design", "Brand identity", "Web design", "Design systems"]}, {"@type": "ProfessionalService", "name": "amadesign", "url": "https://amadesign.online/", "founder": {"@id": "https://amadesign.online/#person"}, "areaServed": "Worldwide", "email": "contact@amadesign.online", "image": "https://amadesign.online/assets/og-image.jpg", "serviceType": ["UX/UI design", "Website design", "E-commerce design", "Brand identity"]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://amadesign.online/#person", "name": "Mohamed Amine Azennoud", "alternateName": "AZENNOUD MOHAMED AMINE", "jobTitle": "UX/UI & Product Designer", "url": "https://amadesign.online/", "image": "https://amadesign.online/assets/hero_portrait.jpg", "email": "mailto:contact@amadesign.online", "address": {"@type": "PostalAddress", "addressLocality": "Tangier", "addressCountry": "MA"}, "sameAs": ["https://www.linkedin.com/in/azennoud-mohamed-amine/", "https://www.behance.net/amine_yaga"], "knowsAbout": ["UX design", "UI design", "Product design", "Brand identity", "Web design", "Design systems"]}, {"@type": "ProfessionalService", "name": "amadesign", "url": "https://amadesign.online/", "founder": {"@id": "https://amadesign.online/#person"}, "areaServed": "Worldwide", "email": "contact@amadesign.online", "image": "https://amadesign.online/assets/og-image.jpg", "serviceType": ["UX/UI design", "Website design", "E-commerce design", "Brand identity"]}]}</script>
 
   <!-- ═══════════════════════════════════════════════════════════════
        FAVICONS — amadesign brand mark (lime dot on dark)
@@ -45,9 +45,9 @@
        (autoSplit, onSplit callbacks, line/word/char masking).
        Free for everyone since Webflow acquired GSAP.
   ═══════════════════════════════════════════════════════════════ -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
 
 
   <!-- Main stylesheet -->
@@ -101,7 +101,7 @@
       </button>
     </div>
   </nav>
-  <span id="main" tabindex="-1"></span>
+  <main id="main" tabindex="-1">
 
   <!-- ═══════════════════════════════════════════════════════════
        LAUGON-STYLE HERO — Window text effect over portrait
@@ -282,7 +282,7 @@
         <!-- Graphic & Brand Design -->
         <div class="service-card">
           <div class="service-number">01</div>
-          <div class="service-icon"><i data-lucide="palette" class="lucide-icon"></i></div>
+          <div class="service-icon"><svg class="lucide lucide-palette lucide-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></div>
           <h3 class="service-title">Graphic & Brand Design</h3>
           <p class="service-description">
             Visual identity, print, and motion — 9+ years of craft across every format.
@@ -301,7 +301,7 @@
         <!-- UI Design -->
         <div class="service-card">
           <div class="service-number">02</div>
-          <div class="service-icon"><i data-lucide="layout-dashboard" class="lucide-icon"></i></div>
+          <div class="service-icon"><svg class="lucide lucide-layout-dashboard lucide-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg></div>
           <h3 class="service-title">UI Design</h3>
           <p class="service-description">
             Pixel-perfect interfaces built on systematic thinking. Landing pages,
@@ -320,7 +320,7 @@
         <!-- UX Design -->
         <div class="service-card">
           <div class="service-number">03</div>
-          <div class="service-icon"><i data-lucide="compass" class="lucide-icon"></i></div>
+          <div class="service-icon"><svg class="lucide lucide-compass lucide-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/><circle cx="12" cy="12" r="10"/></svg></div>
           <h3 class="service-title">UX Design</h3>
           <p class="service-description">
             End-to-end product design from research and wireframes to high-fidelity
@@ -372,7 +372,7 @@
               <div><dt>Decision</dt><dd>Designed a phone-first Shopify shop around the three doubts of cash-on-delivery buyers: <em>what does it cost, will it fit, what do I pay at the door?</em></dd></div>
               <div class="is-result"><dt>Result</dt><dd>Brief to Shopify-ready design system in <strong>6 days</strong>: <strong>8 wireframed screens</strong>, a <strong>4-field checkout</strong> and a "try the look" homepage.</dd></div>
             </dl>
-            <span class="case-link">Read the case study <span class="case-arrow"><i data-lucide="arrow-up-right" class="lucide-icon"></i></span></span>
+            <span class="case-link">Read the case study <span class="case-arrow"><svg class="lucide lucide-arrow-up-right lucide-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></span>
           </div>
         </a>
         <a href="project-skillzup.html" class="case-card" data-project="skillzup" style="--case-glow: rgba(139,92,246,0.30);">
@@ -395,7 +395,7 @@
               <div><dt>Decision</dt><dd>Made <em>upload a document, AI builds the course</em> the core narrative — and distributed by QR code, so nothing stands between a manager and a learner.</dd></div>
               <div class="is-result"><dt>Result</dt><dd>Validated through <strong>10 user interviews</strong> and <strong>6 usability tests</strong>; <strong>40+ hi-fi screens</strong> handed off in FR, EN and AR.</dd></div>
             </dl>
-            <span class="case-link">Read the case study <span class="case-arrow"><i data-lucide="arrow-up-right" class="lucide-icon"></i></span></span>
+            <span class="case-link">Read the case study <span class="case-arrow"><svg class="lucide lucide-arrow-up-right lucide-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></span>
           </div>
         </a>
         <a href="project-manuka-honey.html" class="case-card" data-project="manuka" style="--case-glow: rgba(245,158,11,0.28);">
@@ -418,15 +418,14 @@
               <div><dt>Decision</dt><dd>Re-architected the store around one question — <em>which honey is right for me?</em> — and designed a UMF grade switcher that compares potency and price side by side.</dd></div>
               <div class="is-result"><dt>Result</dt><dd><strong>23 usability issues</strong> resolved, content rewritten in natural French and Darija for a <strong>70%+ mobile</strong> audience.</dd></div>
             </dl>
-            <span class="case-link">Read the case study <span class="case-arrow"><i data-lucide="arrow-up-right" class="lucide-icon"></i></span></span>
+            <span class="case-link">Read the case study <span class="case-arrow"><svg class="lucide lucide-arrow-up-right lucide-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></span>
           </div>
         </a>
         <a href="project-vgk-karting.html" class="case-card" data-project="vgk" style="--case-glow: rgba(232,69,69,0.30);">
           <div class="case-media is-window">
-            <!-- VISUAL NEEDED: VGK desktop capture. The live redesign host now serves a test page, so this shows the real mobile capture in a narrow window. -->
-            <div class="case-window is-narrow">
-              <div class="case-window-bar" aria-hidden="true"><i></i><i></i><i></i><em>vgk village</em></div>
-              <div class="case-window-view"><img class="case-window-img" src="assets/work/vgk-mobile.jpg" alt="VGK Village karting website, homepage hero with the track and opening hours" loading="lazy" decoding="async"></div>
+            <div class="case-window">
+              <div class="case-window-bar" aria-hidden="true"><i></i><i></i><i></i><em>vgk.ma</em></div>
+              <div class="case-window-view"><img class="case-window-img is-long" src="assets/work/vgk-long.jpg" alt="VGK Village website, desktop homepage: aerial view of the karting track, the activities and the opening-hours banner" loading="lazy" decoding="async"></div>
             </div>
           </div>
           <div class="case-body">
@@ -442,7 +441,7 @@
               <div><dt>Decision</dt><dd>Built a motorsport identity from zero, then structured the site around <em>what can I do, how much, how do I book</em> — with a custom accordion that makes every price tier comparable.</dd></div>
               <div class="is-result"><dt>Result</dt><dd><strong>Full brand + 6-page site</strong> shipped in <strong>4 weeks</strong>, with a booking CTA in every section.</dd></div>
             </dl>
-            <span class="case-link">Read the case study <span class="case-arrow"><i data-lucide="arrow-up-right" class="lucide-icon"></i></span></span>
+            <span class="case-link">Read the case study <span class="case-arrow"><svg class="lucide lucide-arrow-up-right lucide-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></span>
           </div>
         </a>
         <a href="project-haushaltsankauf.html" class="case-card" data-project="haushaltsankauf" style="--case-glow: rgba(246,245,242,0.10);">
@@ -465,7 +464,7 @@
               <div><dt>Decision</dt><dd>Moved it to haushaltsankauf24.de and rebuilt every page around the three questions that decide the call: <em>do you cover my city, what does it cost, how soon can you come?</em></dd></div>
               <div class="is-result"><dt>Result</dt><dd>Live on WordPress + Elementor, with coverage, process, and a call-to-action above the fold on every page.</dd></div>
             </dl>
-            <span class="case-link">Read the case study <span class="case-arrow"><i data-lucide="arrow-up-right" class="lucide-icon"></i></span></span>
+            <span class="case-link">Read the case study <span class="case-arrow"><svg class="lucide lucide-arrow-up-right lucide-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></span>
           </div>
         </a>
       </div>
@@ -490,7 +489,7 @@
           <p class="offer-desc">A prioritised list of what is costing you enquiries or sales, and how to fix each one.</p>
           <ul class="offer-list"><li>Heuristic review</li><li>Funnel &amp; analytics read</li><li>Fix list by impact</li></ul>
           <p class="offer-proof"><span>Proof</span> Manuka Honey: 23 issues found</p>
-          <a class="offer-cta" href="mailto:contact@amadesign.online?subject=UX%20audit&amp;body=Hi%20Amine%2C%0A%0AProject%3A%20%0AWhat%20I%20need%3A%20%0ATimeline%3A%20%0ABudget%20range%3A%20%0AWebsite%20%28if%20any%29%3A%20%0A">Start with this <i data-lucide="arrow-up-right" class="lucide-icon"></i></a>
+          <a class="offer-cta" href="mailto:contact@amadesign.online?subject=UX%20audit&amp;body=Hi%20Amine%2C%0A%0AProject%3A%20%0AWhat%20I%20need%3A%20%0ATimeline%3A%20%0ABudget%20range%3A%20%0AWebsite%20%28if%20any%29%3A%20%0A">Start with this <svg class="lucide lucide-arrow-up-right lucide-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
         </article>
         <article class="offer-card">
           <div class="offer-top"><span class="offer-num">02</span><span class="offer-time">3–4 weeks</span></div>
@@ -498,7 +497,7 @@
           <p class="offer-desc">A site built around the questions your visitors need answered before they get in touch.</p>
           <ul class="offer-list"><li>Structure &amp; copy flow</li><li>UI design</li><li>WordPress / Elementor build or dev handoff</li></ul>
           <p class="offer-proof"><span>Proof</span> VGK Village, Haushaltsankauf24</p>
-          <a class="offer-cta" href="mailto:contact@amadesign.online?subject=Website%20project&amp;body=Hi%20Amine%2C%0A%0AProject%3A%20%0AWhat%20I%20need%3A%20%0ATimeline%3A%20%0ABudget%20range%3A%20%0AWebsite%20%28if%20any%29%3A%20%0A">Start with this <i data-lucide="arrow-up-right" class="lucide-icon"></i></a>
+          <a class="offer-cta" href="mailto:contact@amadesign.online?subject=Website%20project&amp;body=Hi%20Amine%2C%0A%0AProject%3A%20%0AWhat%20I%20need%3A%20%0ATimeline%3A%20%0ABudget%20range%3A%20%0AWebsite%20%28if%20any%29%3A%20%0A">Start with this <svg class="lucide lucide-arrow-up-right lucide-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
         </article>
         <article class="offer-card">
           <div class="offer-top"><span class="offer-num">03</span><span class="offer-time">4–8 weeks</span></div>
@@ -506,7 +505,7 @@
           <p class="offer-desc">Shopify stores and SaaS flows, from research and wireframes to hi-fi UI and handoff.</p>
           <ul class="offer-list"><li>Research &amp; IA</li><li>Wireframes &amp; prototype</li><li>Design system &amp; handoff</li></ul>
           <p class="offer-proof"><span>Proof</span> AZARO, Skillz-up</p>
-          <a class="offer-cta" href="mailto:contact@amadesign.online?subject=Product%20/%20e-commerce%20UX&amp;body=Hi%20Amine%2C%0A%0AProject%3A%20%0AWhat%20I%20need%3A%20%0ATimeline%3A%20%0ABudget%20range%3A%20%0AWebsite%20%28if%20any%29%3A%20%0A">Start with this <i data-lucide="arrow-up-right" class="lucide-icon"></i></a>
+          <a class="offer-cta" href="mailto:contact@amadesign.online?subject=Product%20/%20e-commerce%20UX&amp;body=Hi%20Amine%2C%0A%0AProject%3A%20%0AWhat%20I%20need%3A%20%0ATimeline%3A%20%0ABudget%20range%3A%20%0AWebsite%20%28if%20any%29%3A%20%0A">Start with this <svg class="lucide lucide-arrow-up-right lucide-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
         </article>
         <article class="offer-card">
           <div class="offer-top"><span class="offer-num">04</span><span class="offer-time">4–6 weeks</span></div>
@@ -514,7 +513,7 @@
           <p class="offer-desc">A new identity and the website that carries it, designed as one system from day one.</p>
           <ul class="offer-list"><li>Logo &amp; identity system</li><li>Brand guidelines</li><li>Launch website</li></ul>
           <p class="offer-proof"><span>Proof</span> VGK Village: brand + site in 4 weeks</p>
-          <a class="offer-cta" href="mailto:contact@amadesign.online?subject=Brand%20and%20web%20launch&amp;body=Hi%20Amine%2C%0A%0AProject%3A%20%0AWhat%20I%20need%3A%20%0ATimeline%3A%20%0ABudget%20range%3A%20%0AWebsite%20%28if%20any%29%3A%20%0A">Start with this <i data-lucide="arrow-up-right" class="lucide-icon"></i></a>
+          <a class="offer-cta" href="mailto:contact@amadesign.online?subject=Brand%20and%20web%20launch&amp;body=Hi%20Amine%2C%0A%0AProject%3A%20%0AWhat%20I%20need%3A%20%0ATimeline%3A%20%0ABudget%20range%3A%20%0AWebsite%20%28if%20any%29%3A%20%0A">Start with this <svg class="lucide lucide-arrow-up-right lucide-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
         </article>
       </div>
     </div>
@@ -534,7 +533,7 @@
       <div class="process-stack">
         <div class="process-card" data-step="1">
           <div class="process-card-left">
-            <div class="process-card-num">01</div>
+            <div class="process-card-num" aria-hidden="true">01</div>
             <div class="process-card-indicator"></div>
           </div>
           <div class="process-card-right">
@@ -546,7 +545,7 @@
 
         <div class="process-card" data-step="2">
           <div class="process-card-left">
-            <div class="process-card-num">02</div>
+            <div class="process-card-num" aria-hidden="true">02</div>
             <div class="process-card-indicator"></div>
           </div>
           <div class="process-card-right">
@@ -558,7 +557,7 @@
 
         <div class="process-card" data-step="3">
           <div class="process-card-left">
-            <div class="process-card-num">03</div>
+            <div class="process-card-num" aria-hidden="true">03</div>
             <div class="process-card-indicator"></div>
           </div>
           <div class="process-card-right">
@@ -570,7 +569,7 @@
 
         <div class="process-card" data-step="4">
           <div class="process-card-left">
-            <div class="process-card-num">04</div>
+            <div class="process-card-num" aria-hidden="true">04</div>
             <div class="process-card-indicator"></div>
           </div>
           <div class="process-card-right">
@@ -840,6 +839,8 @@
     </div>
   </section>
 
+  </main>
+
   <!-- ═══════════════════════════════════════════════════════════
        FOOTER
   ═══════════════════════════════════════════════════════════ -->
@@ -853,11 +854,8 @@
   </footer>
 
 
-  <!-- Lucide Icons CDN — load before app.js so init can find it -->
-  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.js"></script>
-
-  <!-- Main app script -->
-  <script src="app.js"></script>
+  <!-- Main app script (icons are inline SVG, no icon library needed) -->
+  <script src="app.js" defer></script>
 
 </body>
 </html>

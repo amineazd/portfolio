@@ -35,7 +35,7 @@
       --bg-elevated: #1e1e2a;
       --text-primary: #f0eeeb;
       --text-secondary: #9694a0;
-      --text-muted: #5c5a66;
+      --text-muted: #85828f;
       --text-accent: #c8ff00;
       --accent: #c8ff00;
       --accent-dim: rgba(200, 255, 0, 0.12);
@@ -420,6 +420,7 @@
     :focus-visible { outline: 2px solid #c8ff00; outline-offset: 3px; border-radius: 4px; }
     .skip-link { position: fixed; top: 12px; left: 12px; z-index: 10001; padding: 12px 20px; border-radius: 100px; background: #c8ff00; color: #0a0a0f; font-weight: 600; transform: translateY(-200%); transition: transform 0.2s ease; }
     .skip-link:focus { transform: translateY(0); }
+    main:focus { outline: none; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
       .reveal { opacity: 1 !important; transform: none !important; }
@@ -429,7 +430,7 @@
     /* Split theme — light content sections (dark hero, mockups, CTA stay dark) */
     .is-light {
       --bg-primary: #f3f0e9; --bg-secondary: #ebe7dd; --bg-card: #ffffff; --bg-card-hover: #fbfaf6; --bg-elevated: #ffffff;
-      --text-primary: #141418; --text-secondary: #56535d; --text-muted: #85828d; --text-accent: #141418;
+      --text-primary: #141418; --text-secondary: #56535d; --text-muted: #6e6b76; --text-accent: #141418;
       --accent-dim: rgba(200, 255, 0, 0.45); --border: rgba(20, 20, 24, 0.09); --border-hover: rgba(20, 20, 24, 0.22);
       --glass: rgba(20, 20, 24, 0.02); --ink-accent: #4a6b00; --accent: #4a6b00;
       background: var(--bg-primary); color: var(--text-primary); position: relative; z-index: 1;
@@ -464,7 +465,7 @@
       </button>
     </div>
   </nav>
-  <span id="main" tabindex="-1"></span>
+  <main id="main" tabindex="-1">
 
   <!-- ═══════════════════════════════════════════════════════════
        PROJECT HERO
@@ -989,22 +990,22 @@
 
       <div class="process-grid reveal">
         <div class="process-step">
-          <div class="process-step-num">01</div>
+          <div class="process-step-num" aria-hidden="true">01</div>
           <h3>Discovery</h3>
           <p>User interviews with 10 professionals across SMEs. Competitive audit of 6 LMS platforms. Defined personas and key jobs-to-be-done for trainers and learners.</p>
         </div>
         <div class="process-step">
-          <div class="process-step-num">02</div>
+          <div class="process-step-num" aria-hidden="true">02</div>
           <h3>Wireframes</h3>
           <p>Low-fidelity wireframes for core flows: AI generation, course discovery, lesson player, admin dashboard. Validated with stakeholders before adding visual layer.</p>
         </div>
         <div class="process-step">
-          <div class="process-step-num">03</div>
+          <div class="process-step-num" aria-hidden="true">03</div>
           <h3>UI Design</h3>
           <p>High-fidelity UI in Figma with full design system, tokens, FR/AR/EN variants, and responsive specs. Purple-forward SaaS aesthetic with strong AI cues.</p>
         </div>
         <div class="process-step">
-          <div class="process-step-num">04</div>
+          <div class="process-step-num" aria-hidden="true">04</div>
           <h3>Test &amp; Handoff</h3>
           <p>Usability testing with 6 users. Iterated on AI generation flow and lesson player. Delivered annotated specs and Figma dev handoff for the Next.js team.</p>
         </div>
@@ -1264,6 +1265,8 @@
       <a href="project-manuka-honey.html">View case study →</a>
     </div>
   </section>
+
+  </main>
 
   <!-- ═══════════════════════════════════════════════════════════
        FOOTER — synced with homepage

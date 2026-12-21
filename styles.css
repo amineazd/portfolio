@@ -13,7 +13,7 @@
       /* Text */
       --text-primary: #f0eeeb;
       --text-secondary: #9694a0;
-      --text-muted: #5c5a66;
+      --text-muted: #85828f;
       --text-accent: #c8ff00;
 
       /* Accents */
@@ -2110,7 +2110,7 @@
       min-height: 640px;
       overflow: hidden;
       background: #000;
-      --lh-portrait: url('assets/hero_portrait.png');
+      --lh-portrait: url('assets/hero_portrait.jpg');
     }
 
     /* Layer 1: the darkened portrait (what's visible OUTSIDE the letters) */
@@ -2505,6 +2505,7 @@
     }
 
     .skip-link:focus { transform: translateY(0); }
+    main:focus { outline: none; }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -2529,7 +2530,7 @@
       --bg-elevated: #ffffff;
       --text-primary: #141418;
       --text-secondary: #56535d;
-      --text-muted: #85828d;
+      --text-muted: #6e6b76;
       --text-accent: #141418;
       --accent-dim: rgba(200, 255, 0, 0.45);
       --border: rgba(20, 20, 24, 0.09);
