@@ -35,7 +35,7 @@
       --bg-elevated: #1e1e2a;
       --text-primary: #f0eeeb;
       --text-secondary: #9694a0;
-      --text-muted: #5c5a66;
+      --text-muted: #85828f;
       --text-accent: #c8ff00;
       --accent: #c8ff00;
       --accent-dim: rgba(200, 255, 0, 0.12);
@@ -499,6 +499,7 @@
     :focus-visible { outline: 2px solid #c8ff00; outline-offset: 3px; border-radius: 4px; }
     .skip-link { position: fixed; top: 12px; left: 12px; z-index: 10001; padding: 12px 20px; border-radius: 100px; background: #c8ff00; color: #0a0a0f; font-weight: 600; transform: translateY(-200%); transition: transform 0.2s ease; }
     .skip-link:focus { transform: translateY(0); }
+    main:focus { outline: none; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
       .reveal { opacity: 1 !important; transform: none !important; }
@@ -508,7 +509,7 @@
     /* Split theme — light content sections (dark hero, mockups, CTA stay dark) */
     .is-light {
       --bg-primary: #f3f0e9; --bg-secondary: #ebe7dd; --bg-card: #ffffff; --bg-card-hover: #fbfaf6; --bg-elevated: #ffffff;
-      --text-primary: #141418; --text-secondary: #56535d; --text-muted: #85828d; --text-accent: #141418;
+      --text-primary: #141418; --text-secondary: #56535d; --text-muted: #6e6b76; --text-accent: #141418;
       --accent-dim: rgba(200, 255, 0, 0.45); --border: rgba(20, 20, 24, 0.09); --border-hover: rgba(20, 20, 24, 0.22);
       --glass: rgba(20, 20, 24, 0.02); --ink-accent: #4a6b00; --accent: #4a6b00;
       background: var(--bg-primary); color: var(--text-primary); position: relative; z-index: 1;
@@ -543,7 +544,7 @@
       </button>
     </div>
   </nav>
-  <span id="main" tabindex="-1"></span>
+  <main id="main" tabindex="-1">
 
   <!-- ═══════════════════════════════════════════════════════════
        PROJECT HERO
@@ -663,31 +664,31 @@
 
       <div class="process-grid is-5 reveal">
         <div class="process-step">
-          <div class="process-step-num">01</div>
+          <div class="process-step-num" aria-hidden="true">01</div>
           <div class="process-step-date">17 Nov</div>
           <h3>Kickoff brief</h3>
           <p>A 12-question brief that put blockers first: admin access, budget, card payments, margins, delivery partner, who answers WhatsApp. Each question said <em>why</em> it mattered, so answers came back faster.</p>
         </div>
         <div class="process-step">
-          <div class="process-step-num">02</div>
+          <div class="process-step-num" aria-hidden="true">02</div>
           <div class="process-step-date">20 Nov</div>
           <h3>Brand audit</h3>
           <p>I studied the last 12 Instagram posts as a visitor. The moodboard kept what worked: black, grey and white like the backlit sign, colour only from the clothes.</p>
         </div>
         <div class="process-step">
-          <div class="process-step-num">03</div>
+          <div class="process-step-num" aria-hidden="true">03</div>
           <div class="process-step-date">20 Nov</div>
           <h3>Sitemap</h3>
           <p>Built from real stock, not a fashion template. Sets were 5 of 12 posts, so they got their own category. Unconfirmed categories stayed dashed.</p>
         </div>
         <div class="process-step">
-          <div class="process-step-num">04</div>
+          <div class="process-step-num" aria-hidden="true">04</div>
           <div class="process-step-date">20 Nov</div>
           <h3>Wireframes</h3>
           <p>Eight mobile screens along the real path, from Instagram to confirmation, each decision tied to a UX law.</p>
         </div>
         <div class="process-step">
-          <div class="process-step-num">05</div>
+          <div class="process-step-num" aria-hidden="true">05</div>
           <div class="process-step-date">22 Nov</div>
           <h3>Design system</h3>
           <p>Tokens, type, components and content rules written for Shopify Dawn, so the build matches the design without guesswork.</p>
@@ -931,6 +932,8 @@
       <a href="project-skillzup.html">View case study →</a>
     </div>
   </section>
+
+  </main>
 
   <!-- ═══════════════════════════════════════════════════════════
        FOOTER — synced with homepage

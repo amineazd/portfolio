@@ -24,7 +24,7 @@
   <style>
     :root {
       --bg-primary: #0a0a0f; --bg-secondary: #111118; --bg-card: #16161f; --bg-card-hover: #1c1c28; --bg-elevated: #1e1e2a;
-      --text-primary: #f0eeeb; --text-secondary: #9694a0; --text-muted: #5c5a66; --text-accent: #c8ff00;
+      --text-primary: #f0eeeb; --text-secondary: #9694a0; --text-muted: #85828f; --text-accent: #c8ff00;
       --accent: #c8ff00; --accent-dim: rgba(200, 255, 0, 0.12); --accent-glow: rgba(200, 255, 0, 0.25); --accent-secondary: #6366f1; --accent-tertiary: #f472b6;
       --border: rgba(255, 255, 255, 0.06); --border-hover: rgba(255, 255, 255, 0.12); --glass: rgba(255, 255, 255, 0.03);
       --font-display: 'Syne', sans-serif; --font-body: 'DM Sans', sans-serif; --font-mono: 'JetBrains Mono', monospace;
@@ -143,6 +143,7 @@
     :focus-visible { outline: 2px solid #c8ff00; outline-offset: 3px; border-radius: 4px; }
     .skip-link { position: fixed; top: 12px; left: 12px; z-index: 10001; padding: 12px 20px; border-radius: 100px; background: #c8ff00; color: #0a0a0f; font-weight: 600; transform: translateY(-200%); transition: transform 0.2s ease; }
     .skip-link:focus { transform: translateY(0); }
+    main:focus { outline: none; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
       .reveal { opacity: 1 !important; transform: none !important; }
@@ -152,7 +153,7 @@
     /* Split theme — light content sections (dark hero, mockups, CTA stay dark) */
     .is-light {
       --bg-primary: #f3f0e9; --bg-secondary: #ebe7dd; --bg-card: #ffffff; --bg-card-hover: #fbfaf6; --bg-elevated: #ffffff;
-      --text-primary: #141418; --text-secondary: #56535d; --text-muted: #85828d; --text-accent: #141418;
+      --text-primary: #141418; --text-secondary: #56535d; --text-muted: #6e6b76; --text-accent: #141418;
       --accent-dim: rgba(200, 255, 0, 0.45); --border: rgba(20, 20, 24, 0.09); --border-hover: rgba(20, 20, 24, 0.22);
       --glass: rgba(20, 20, 24, 0.02); --ink-accent: #4a6b00; --accent: #4a6b00;
       background: var(--bg-primary); color: var(--text-primary); position: relative; z-index: 1;
@@ -179,7 +180,7 @@
       <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </nav>
-  <span id="main" tabindex="-1"></span>
+  <main id="main" tabindex="-1">
 
   <!-- ── Hero ── -->
   <section class="about-hero reveal">
@@ -210,22 +211,22 @@
       <h2>What you can <span class="accent">expect</span>.</h2>
       <div class="values-grid">
         <div class="value-card">
-          <div class="value-card-num">01</div>
+          <div class="value-card-num" aria-hidden="true">01</div>
           <h3>I ask the hard questions early</h3>
           <p>Before opening Figma, I need to understand the why. Who are the users? What does success look like? I'd rather spend a day on research than a week redesigning the wrong thing.</p>
         </div>
         <div class="value-card">
-          <div class="value-card-num">02</div>
+          <div class="value-card-num" aria-hidden="true">02</div>
           <h3>I design systems, not just screens</h3>
           <p>Every component I create is built to scale. Consistent spacing, reusable patterns, and clear naming conventions — so the next designer (or developer) can pick up where I left off.</p>
         </div>
         <div class="value-card">
-          <div class="value-card-num">03</div>
+          <div class="value-card-num" aria-hidden="true">03</div>
           <h3>I push back with solutions</h3>
           <p>If something doesn't feel right, I'll say so — but I'll bring alternatives, not just objections. The best work comes from honest, constructive conversations.</p>
         </div>
         <div class="value-card">
-          <div class="value-card-num">04</div>
+          <div class="value-card-num" aria-hidden="true">04</div>
           <h3>I bridge the gap to development</h3>
           <p>I understand HTML, CSS, and how designs translate to code. My handoffs are clean, annotated, and developer-friendly — no guesswork, no pixel-chasing after the fact.</p>
         </div>
@@ -301,6 +302,8 @@
   </section>
 
   <!-- ── Footer ── -->
+  </main>
+
   <footer class="footer">
     <div class="container">
       <div class="footer-inner">

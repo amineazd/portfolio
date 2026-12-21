@@ -372,7 +372,7 @@
       if (!heroEl || !lens || typeof gsap === 'undefined') return;
       if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
-      const IMG_W = 1672, IMG_H = 941;          // assets/hero_portrait.png
+      const IMG_W = 1672, IMG_H = 941;          // assets/hero_portrait.jpg
       const FACE = { x: 0.53, y: 0.40, r: 0.20 }; // face centre + reach, image units
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const dur = reduce ? 0 : 0.5;
@@ -615,18 +615,6 @@
     }
 
 /* ═══════════════════════════════════════════════════════════
-   LUCIDE ICONS — initialize after CDN load
-   ═══════════════════════════════════════════════════════════ */
-    // Guard against lucide load failure (ad blocker / network issue)
-    try {
-      if (typeof lucide !== 'undefined' && lucide.createIcons) {
-        lucide.createIcons();
-      }
-    } catch (err) {
-      console.warn('[lucide] createIcons skipped:', err);
-    }
-
-/* ═══════════════════════════════════════════════════════════
    TOOLKIT — spotlight cursor tracking on category cards
    ═══════════════════════════════════════════════════════════ */
     (function(){
@@ -793,7 +781,10 @@
             },
             onUpdate: function (self) {
               bar.style.transform = 'scaleX(' + Math.max(0.0001, self.progress) + ')';
-              var t = tl.time(), best = 0;
+              // Use the scroll position, not tl.time(): with scrub the timeline
+              // keeps catching up after the last scroll event, so tl.time() read
+              // here can be stale and leave the pane on the wrong project.
+              var t = self.progress * tl.duration(), best = 0;
               for (var k = 1; k < stops.length; k++) if (Math.abs(stops[k] - t) < Math.abs(stops[best] - t)) best = k;
               setActive(best);
             },
