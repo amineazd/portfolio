@@ -561,7 +561,11 @@
               onSplit(self) {
                 // Set initial state via GSAP (never CSS) so a failure
                 // can never leave the heading invisible
-                gsap.set(self.chars, { yPercent: 70, xPercent: 35, opacity: 0, filter: 'blur(8px)' });
+                // Blur is a paint-heavy filter: desktop only, never on phones
+                const blur = window.matchMedia('(min-width: 1024px) and (hover: hover)').matches;
+                gsap.set(self.chars, blur
+                  ? { yPercent: 70, xPercent: 35, opacity: 0, filter: 'blur(6px)' }
+                  : { yPercent: 70, xPercent: 35, opacity: 0 });
 
                 // On light sections .accent is a lime highlighter: swipe it
                 // in once its letters have landed instead of showing it early
@@ -579,7 +583,7 @@
                   yPercent: 0,
                   xPercent: 0,
                   opacity: 1,
-                  filter: 'blur(0px)',
+                  ...(blur ? { filter: 'blur(0px)' } : {}),
                   duration: 0.8,
                   ease: 'power3.out',
                   stagger: Math.min(0.035, 1.1 / self.chars.length),
@@ -853,16 +857,20 @@
    CUTLINE MOTION — scroll reveals that fire section by section
    [data-cut="scrub"]  words go from faint to full as you scroll
                        (scrubbed), inline .cut-pill images pop in
-   [data-cut="blur"]   words fade in out of a blur, one by one
-   [data-cut="rise"]   children rise + sharpen in sequence
+   [data-cut="blur"]   words rise and fade in, one by one
+   [data-cut="rise"]   children rise in sequence
    .footer-mark        giant wordmark built letter by letter
-   .case-window-view   soft gradient mask wipes the screen in
-                       (stacked/mobile Work layout only)
+   .case-window-view   screens rise + fade in (stacked/mobile Work layout)
    Initial states are set with gsap.set (never CSS), so if GSAP
    fails everything stays readable. Reduced motion: nothing runs.
    ═══════════════════════════════════════════════════════════ */
     (function () {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      // CSS blur repaints every frame it changes, so it is kept to a few
+      // large letters on desktop. Phones get transform + opacity only,
+      // which stay on the compositor.
+      var BLUR = window.matchMedia('(min-width: 1024px) and (hover: hover)').matches;
 
       function init() {
         if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined' || typeof SplitText === 'undefined') return;
@@ -899,12 +907,12 @@
       function blurWords() {
         document.querySelectorAll('[data-cut="blur"]').forEach(function (block) {
           var split = SplitText.create(block, { type: 'words', wordsClass: 'cut-word' });
-          gsap.set(split.words, { opacity: 0, y: 10, filter: 'blur(10px)' });
+          gsap.set(split.words, { opacity: 0, y: 12 });
           gsap.to(split.words, {
-            opacity: 1, y: 0, filter: 'blur(0px)',
+            opacity: 1, y: 0,
             duration: 0.9, ease: 'power2.out',
             stagger: Math.min(0.06, 1.4 / split.words.length),
-            clearProps: 'filter,transform',
+            clearProps: 'transform',
             scrollTrigger: { trigger: block, start: 'top 88%', toggleActions: 'play none none none' },
           });
         });
@@ -916,11 +924,11 @@
           group.classList.remove('stagger', 'reveal');
           var kids = Array.prototype.slice.call(group.children);
           if (!kids.length) return;
-          gsap.set(kids, { opacity: 0.08, y: 70, filter: 'blur(6px)' });
+          gsap.set(kids, { opacity: 0.08, y: 70 });
           gsap.to(kids, {
-            opacity: 1, y: 0, filter: 'blur(0px)',
+            opacity: 1, y: 0,
             duration: 1.1, ease: 'expo.out', stagger: 0.14,
-            clearProps: 'opacity,transform,filter',
+            clearProps: 'opacity,transform',
             scrollTrigger: { trigger: group, start: 'top 85%', toggleActions: 'play none none none' },
           });
         });
@@ -930,31 +938,28 @@
         var mark = document.querySelector('.footer-mark');
         if (!mark) return;
         var split = SplitText.create(mark, { type: 'chars', charsClass: 'footer-mark-char' });
-        gsap.set(split.chars, { yPercent: 105, opacity: 0, filter: 'blur(12px)' });
-        gsap.to(split.chars, {
-          yPercent: 0, opacity: 1, filter: 'blur(0px)',
+        gsap.set(split.chars, BLUR ? { yPercent: 105, opacity: 0, filter: 'blur(8px)' } : { yPercent: 105, opacity: 0 });
+        var to = { yPercent: 0, opacity: 1 };
+        if (BLUR) to.filter = 'blur(0px)';
+        gsap.to(split.chars, Object.assign(to, {
           duration: 1, ease: 'expo.out', stagger: 0.07,
           clearProps: 'filter',
           scrollTrigger: { trigger: mark, start: 'top 98%', toggleActions: 'play none none none' },
-        });
+        }));
       }
 
       function maskScreens() {
+        // Stacked Work layout: screens rise and fade in as they scroll up.
+        // (An animated mask-image looked softer but repainted the full
+        // screenshot every frame, which made phones stutter.)
         var mm = gsap.matchMedia();
         mm.add('(max-width: 1023px)', function () {
           document.querySelectorAll('.case-window-view').forEach(function (view) {
-            view.classList.add('cut-mask');
-            gsap.fromTo(view, { '--cut-m': '0%' }, {
-              '--cut-m': '140%', ease: 'none',
-              scrollTrigger: { trigger: view, start: 'top 92%', end: 'top 45%', scrub: 0.5 },
+            gsap.fromTo(view, { yPercent: 8, opacity: 0.2 }, {
+              yPercent: 0, opacity: 1, ease: 'none',
+              scrollTrigger: { trigger: view, start: 'top 95%', end: 'top 60%', scrub: 0.5 },
             });
           });
-          return function () {
-            document.querySelectorAll('.case-window-view').forEach(function (view) {
-              view.classList.remove('cut-mask');
-              view.style.removeProperty('--cut-m');
-            });
-          };
         });
       }
 
